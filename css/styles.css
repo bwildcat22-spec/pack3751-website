@@ -601,3 +601,44 @@ td.mark-popcorn .num { background: var(--gold); color: var(--navy-deep); font-we
   border-radius: var(--radius-pill);
   padding: 4px 10px;
 }
+
+/* ==========================================================================
+   Past months on the calendar (set automatically by a small script)
+   ========================================================================== */
+.month-card { transition: opacity .2s ease, filter .2s ease; }
+.month-card.is-past { opacity: 0.72; filter: saturate(0.35); }
+.month-card.is-past:hover { opacity: 1; filter: none; }
+.month-card.is-past .month-head h3::after {
+  content: "Completed";
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius-pill);
+  padding: 2px 8px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+.cal-legend .past-note { color: var(--ink-soft); font-style: italic; text-transform: none; letter-spacing: 0; }
+
+/* Past activities on the Activities page (set automatically by a small script) */
+.program-card { transition: opacity .2s ease, filter .2s ease; }
+.program-card.is-past { opacity: 0.72; filter: saturate(0.35); }
+.program-card.is-past:hover { opacity: 1; filter: none; }
+.program-card.is-past .top-row h3::after {
+  content: "Completed";
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius-pill);
+  padding: 2px 8px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
