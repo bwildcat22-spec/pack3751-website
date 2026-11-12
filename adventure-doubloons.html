@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adventure Doubloons Planner – Pack 3751</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5F4; --surface:#FFFFFF; --ink:#16222F; --muted:#526170; --line:#D5DCE0;
+  --navy:#17324D; --gold:#E3A72F; --gold-deep:#8E620C; --gold-soft:#FBEFD2;
+  --danger:#B3261E; --ok:#2E6B3F;
+  --display:"Pirata One","Georgia",serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1822; --surface:#16232F; --ink:#E8EDF1; --muted:#9AA9B6; --line:#2B3B49;
+    --navy:#0A1520; --gold:#E9B44A; --gold-deep:#F2C96E; --gold-soft:#2C2512;
+    --danger:#FF8A80; --ok:#7FCB92; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1822; --surface:#16232F; --ink:#E8EDF1; --muted:#9AA9B6; --line:#2B3B49;
+  --navy:#0A1520; --gold:#E9B44A; --gold-deep:#F2C96E; --gold-soft:#2C2512;
+  --danger:#FF8A80; --ok:#7FCB92; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Banner */
+.banner{background:var(--navy);color:#F4F1E6;padding:2.2rem 1.25rem 2.6rem}
+.banner .wrap{max-width:1080px;margin:0 auto}
+.banner p.pack{margin:0 0 .3rem;color:#C9D4DE;font-size:.95rem}
+.banner h1{font:400 clamp(2.4rem,6vw,3.6rem)/1 var(--display);margin:0 0 .6rem;color:var(--gold);letter-spacing:.01em}
+.banner p.lede{margin:0;max-width:60ch;color:#DCE4EA}
+
+/* Layout */
+.layout{max-width:1080px;margin:-1.4rem auto 0;padding:0 1.25rem 6rem;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1.75rem;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.35rem}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:520px){.inputs{grid-template-columns:1fr}}
+label.field span{display:block;font-weight:700;margin-bottom:.3rem}
+label.field input{width:100%;padding:.7rem .85rem;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:1.15rem}
+label.field input:focus{border-color:var(--gold);outline:none}
+.money{position:relative}
+.money::before{content:"$";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.15rem}
+.money input{padding-left:1.7rem!important}
+.hint{margin:.9rem 0 0;color:var(--muted);font-size:.95rem}
+.hint strong{color:var(--ink)}
+
+/* Groups */
+h2{font:400 1.9rem/1.1 var(--display);margin:2rem 0 .3rem;color:var(--ink)}
+.group-note{margin:0 0 .8rem;color:var(--muted);font-size:.95rem;max-width:65ch}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:.85rem .25rem;border-bottom:1px solid var(--line)}
+.item.picked{background:var(--gold-soft)}
+.cost{justify-self:center;width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#FFE7A6,var(--gold) 60%,#B07A12);color:#3B2604;font-weight:700;font-size:1.05rem;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),inset 0 0 0 5px rgba(120,80,0,.35)}
+.item h3{margin:0;font-size:1.02rem;line-height:1.3}
+.item p{margin:.15rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.4}
+.stepper{display:flex;align-items:center;gap:.35rem}
+.stepper button{width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-size:1.25rem;font-weight:700;cursor:pointer;line-height:1}
+.stepper button:hover:not(:disabled){border-color:var(--gold)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper output{min-width:1.6rem;text-align:center;font-weight:700;font-size:1.1rem}
+@media (max-width:520px){
+  .item{grid-template-columns:3.4rem minmax(0,1fr);row-gap:.5rem}
+  .cost{width:3rem;height:3rem;font-size:.95rem}
+  .stepper{grid-column:2;justify-self:start}
+}
+
+/* Treasure chest sidebar */
+.chest{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem)}
+.coin{width:190px;height:190px;margin:.4rem auto 1rem;border-radius:50%;display:grid;place-content:center;text-align:center;
+  background:radial-gradient(circle at 35% 28%,#FFEDB8,var(--gold) 55%,#A26F0E 100%);color:#2E1D02;
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.3),inset 0 0 0 12px rgba(120,80,0,.25),0 10px 24px rgba(80,55,0,.25)}
+.coin b{display:block;font-size:3.4rem;line-height:1}
+.coin span{font-size:.95rem;font-weight:700}
+.coin.over{background:radial-gradient(circle at 35% 28%,#FFD3CF,#E06B60 55%,#8F2219)}
+.tally{margin:0;display:grid;grid-template-columns:1fr auto;row-gap:.35rem;font-size:1rem}
+.tally dt{color:var(--muted)} .tally dd{margin:0;text-align:right;font-weight:700}
+.tally .total{border-top:2px solid var(--line);padding-top:.45rem;margin-top:.2rem}
+.warn{color:var(--danger);font-weight:700;font-size:.95rem;margin:.8rem 0 0}
+.actions{display:grid;gap:.55rem;margin-top:1.1rem}
+.btn{padding:.75rem 1rem;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:#F4F1E6;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+.rules{margin-top:2.2rem}
+.rules ul{margin:.4rem 0 0;padding-left:1.2rem;max-width:68ch}
+.rules li{margin-bottom:.35rem}
+.fine{color:var(--muted);font-size:.9rem;margin-top:1rem}
+
+/* Mobile bottom bar */
+.bar{display:none}
+@media (max-width:860px){
+  .chest{position:static}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;justify-content:space-between;align-items:center;gap:1rem;
+    padding:.75rem 1.1rem calc(.75rem + env(safe-area-inset-bottom,0px));background:var(--navy);color:#F4F1E6;box-shadow:0 -4px 16px rgba(0,0,0,.2)}
+  .bar b{color:var(--gold);font-size:1.3rem}
+  .bar .over b{color:#FF9A90}
+}
+
+/* Print sheet: hidden on screen */
+.sheet{display:none}
+@media print{
+  @page{margin:.6in}
+  body{background:#fff;color:#000;font-size:12pt}
+  .banner,.layout,.bar{display:none!important}
+  .sheet{display:block}
+  .sheet h1{font:400 26pt/1 var(--display);margin:0 0 4pt}
+  .sheet .sub{margin:0 0 14pt;color:#333}
+  .sheet table{width:100%;border-collapse:collapse;margin:10pt 0}
+  .sheet th,.sheet td{border-bottom:1px solid #999;padding:5pt 6pt;text-align:left;vertical-align:top}
+  .sheet th.n,.sheet td.n{text-align:right;white-space:nowrap}
+  .sheet .summary td{border:1px solid #999;width:25%;text-align:center}
+  .sheet .summary b{display:block;font-size:16pt}
+  .sheet tfoot td{font-weight:700;border-top:2px solid #000;border-bottom:none}
+  .sheet ul{padding-left:14pt;font-size:10.5pt}
+}
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <p class="pack">Cub Scout Pack 3751 · Popcorn 2026</p>
+    <h1>Adventure Doubloons Planner</h1>
+    <p class="lede">Sold $1,900 or more? Enter your Scout’s total sales to see how many doubloons they earned, then pick adventures and prizes and print the plan to bring to registration.</p>
+  </div>
+</header>
+
+<main class="layout">
+  <div>
+    <section class="panel" aria-labelledby="you">
+      <h2 id="you" style="margin-top:0">Your Scout</h2>
+      <div class="inputs">
+        <label class="field"><span>Scout’s name</span>
+          <input id="name" type="text" autocomplete="off" placeholder="For the printout">
+        </label>
+        <label class="field"><span>Total popcorn sales</span>
+          <div class="money"><input id="sales" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div>
+        </label>
+      </div>
+      <p class="hint" id="hint">Doubloons start at $1,900 in sales: 40 doubloons, plus 10 more for every additional $100.</p>
+    </section>
+
+    <div id="groups"></div>
+
+    <section class="rules" aria-labelledby="rules">
+      <h2 id="rules">Good to know</h2>
+      <ul>
+        <li><strong>Register for Adventure prizes by November 23, 2026.</strong> Final details are on the council’s registration site.</li>
+        <li>Sales must be credited to one Scout. You can’t combine Scouts’ sales to reach $1,900.</li>
+        <li>Partial doubloons aren’t awarded: the next full $100 earns the next 10.</li>
+        <li>Doubloons are figured from sales dollars and are separate from Trail’s End points.</li>
+        <li>Unused doubloons are forfeited and can’t be transferred. Leftovers can go into the $500 LEGO shopping spree drawing at 10 per entry.</li>
+        <li>Tickets and passes must be used by December 31, 2027 unless noted. Camp Cash vouchers must be used by December 1, 2027.</li>
+        <li>Some prizes are Scout-and-parent events, and some offer a buy-in for extra youth or adult tickets.</li>
+      </ul>
+      <p class="fine">Based on the Northern Star Scouting Popcorn 2026 guide. Adventures are subject to change; the registration site has the final word.</p>
+    </section>
+  </div>
+
+  <aside class="chest panel" aria-labelledby="chestTitle">
+    <h2 id="chestTitle" style="margin-top:0;text-align:center">Treasure chest</h2>
+    <div class="coin" id="coin" aria-live="polite"><b id="left">0</b><span>doubloons left</span></div>
+    <dl class="tally">
+      <dt>Earned</dt><dd id="earned">0</dd>
+      <dt>Spent</dt><dd id="spent">0</dd>
+      <dt class="total">Left</dt><dd class="total" id="left2">0</dd>
+    </dl>
+    <p class="warn" id="warn" hidden></p>
+    <div class="actions">
+      <button class="btn" id="printBtn" type="button">Print or save as PDF</button>
+      <button class="btn alt" id="leftoverBtn" type="button">Put leftovers in LEGO drawing</button>
+      <button class="btn alt" id="resetBtn" type="button">Start over</button>
+    </div>
+  </aside>
+</main>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <span>Doubloons left: <b id="barLeft">0</b></span>
+  <span>Earned <strong id="barEarned">0</strong></span>
+</div>
+
+<section class="sheet" id="sheet"></section>
+
+<script>
+const GROUPS = [
+  { title:"Games and outings", note:"Most outings are for the Scout plus a parent or guest. Check each prize’s details when you register.", items:[
+    {id:"mnu200", name:"MN United FC game: 2 tickets (200 seats)", cost:200, desc:"Two tickets to a 2027 MN United game in St. Paul. Seat location sets the price: 200 or 120 doubloons."},
+    {id:"mnu120", name:"MN United FC game: 2 tickets (120 seats)", cost:120, desc:"The lower-priced seat location for the same game package."},
+    {id:"mnuX100", name:"Extra MN United ticket (200 seat section)", cost:100, desc:"Additional ticket to go with the 200-doubloon package."},
+    {id:"mnuX60", name:"Extra MN United ticket (120 seat section)", cost:60, desc:"Additional ticket to go with the 120-doubloon package."},
+    {id:"activate", name:"Activate Gaming", cost:80, desc:"A 75-minute active gaming experience at Roseville or Mall of America."},
+    {id:"umd", name:"UMD Bulldogs hockey: 2 tickets", cost:80, desc:"Men’s hockey vs. University of St. Thomas, Sat. Feb. 13."},
+    {id:"msu", name:"MSU Mavericks hockey: 2 tickets", cost:80, desc:"Men’s hockey vs. Northern Michigan, Sat. Feb. 20."},
+    {id:"nick", name:"Nickelodeon Universe", cost:40, desc:"One 5-hour ride wristband, good any day the park is open in 2027."},
+    {id:"golf", name:"Moose Mountain Mini Golf", cost:20, desc:"One mini golf pass at Mall of America."},
+    {id:"5d", name:"5D Extreme Attraction at MOA", cost:80, desc:"Two 3-ride combo passes on the motion-simulator ride."},
+    {id:"brick", name:"Brickbuilders 10", cost:100, desc:"April 10, 2027 LEGO event with LEGO Masters’ Anne and Luke Horwath. One Scout and one parent."},
+    {id:"brickX", name:"Brickbuilders extra Scout admission", cost:60, desc:"Add another Scout to the Brickbuilders package."},
+    {id:"snackBig", name:"Camp Snack Pack: Many Point or Tomahawk", cost:40, desc:"Slushie mug with 5 slushie tickets, 2 ice cream treats and 2 candy bars at 2027 summer camp."},
+    {id:"snackCub", name:"Camp Snack Pack: Phillippo, Kiwanis or AOL", cost:40, desc:"2 ice cream treats or candy bars and a camp critter stuffed animal at 2027 Cub camp."}
+  ]},
+  { title:"Mega doubloons", note:"Annual family memberships and the biggest adventures.", items:[
+    {id:"zoo", name:"Minnesota Zoo family membership", cost:360, desc:"Annual family membership."},
+    {id:"smm", name:"Science Museum of Minnesota family membership", cost:360, desc:"Annual family membership."},
+    {id:"aquarium", name:"Great Lakes Aquarium family membership", cost:240, desc:"Annual family membership."},
+    {id:"snorkel", name:"Snorkeling at SEA LIFE (MOA)", cost:320, desc:"Snorkeling for one plus aquarium admission for two. Must be at least 9 years old."},
+    {id:"own", name:"Have Your Own Adventure", cost:650, desc:"A $300 gift card to Great Wolf Lodge or Metropolis Resort, or choose your own adventure."}
+  ]},
+  { title:"Camping gear", note:"Prizes may vary from the ones pictured in the guide.", items:[
+    {id:"hammock", name:"Camping hammock", cost:40, desc:"With a carry bag."},
+    {id:"binoculars", name:"Compact binoculars", cost:50, desc:"10x25 magnification."},
+    {id:"detector", name:"Junior metal detector", cost:100, desc:"Look for treasure in your own backyard."}
+  ]},
+  { title:"Camp Cash and the LEGO drawing", note:"Good homes for leftover doubloons.", items:[
+    {id:"campcash", name:"Camp Cash: $5 off camp registration", cost:10, desc:"Each 10 doubloons is $5 off a Northern Star camp fee. Voucher must be used by Dec. 1, 2027."},
+    {id:"lego", name:"$500 LEGO shopping spree drawing entry", cost:10, desc:"Each 10 doubloons is one entry."}
+  ]}
+];
+const ITEMS = GROUPS.flatMap(g => g.items);
+const KEY = "pack3751-doubloons-v1";
+let state = { name:"", sales:"", qty:{} };
+
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === "object") state = Object.assign(state, s); } catch(e){}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+const $ = id => document.getElementById(id);
+const fmt$ = n => n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const fmtN = n => n.toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function salesCents(){ const v = parseFloat(state.sales); return isFinite(v) && v > 0 ? Math.round(v*100) : 0; }
+function earned(){ const c = salesCents(); if (c < 190000) return 0; return 40 + 10*Math.floor((c-190000)/10000); }
+function spent(){ return ITEMS.reduce((t,i) => t + (state.qty[i.id]||0)*i.cost, 0); }
+
+function buildList(){
+  $("groups").innerHTML = GROUPS.map(g => `
+    <section aria-label="${esc(g.title)}">
+      <h2>${esc(g.title)}</h2>
+      <p class="group-note">${esc(g.note)}</p>
+      <ul class="items">${g.items.map(i => `
+        <li class="item" id="row-${i.id}">
+          <div class="cost" aria-label="${i.cost} doubloons">${i.cost}</div>
+          <div><h3>${esc(i.name)}</h3><p>${esc(i.desc)}</p></div>
+          <div class="stepper">
+            <button type="button" data-id="${i.id}" data-d="-1" aria-label="Remove one ${esc(i.name)}">−</button>
+            <output id="q-${i.id}" aria-label="Quantity">0</output>
+            <button type="button" data-id="${i.id}" data-d="1" aria-label="Add one ${esc(i.name)}">+</button>
+          </div>
+        </li>`).join("")}
+      </ul>
+    </section>`).join("");
+}
+
+function render(){
+  const e = earned(), s = spent(), left = e - s, c = salesCents();
+  $("earned").textContent = fmtN(e); $("spent").textContent = fmtN(s);
+  $("left").textContent = fmtN(left); $("left2").textContent = fmtN(left);
+  $("barLeft").textContent = fmtN(left); $("barEarned").textContent = fmtN(e);
+  $("coin").classList.toggle("over", left < 0);
+  $("bar").classList.toggle("over", left < 0);
+
+  const warn = $("warn");
+  if (left < 0){ warn.hidden = false; warn.textContent = `That’s ${fmtN(-left)} doubloons more than earned. Remove a prize to balance the chest.`; }
+  else warn.hidden = true;
+
+  let hint;
+  if (c === 0) hint = "Doubloons start at $1,900 in sales: 40 doubloons, plus 10 more for every additional $100.";
+  else if (c < 190000) hint = `<strong>${fmt$((190000-c)/100)} more</strong> in sales reaches $1,900 and the first 40 doubloons.`;
+  else {
+    const next = 190000 + 10000*(Math.floor((c-190000)/10000)+1);
+    hint = `<strong>${fmtN(e)} doubloons earned.</strong> Another ${fmt$((next-c)/100)} in sales would earn 10 more.`;
+  }
+  $("hint").innerHTML = hint;
+
+  ITEMS.forEach(i => {
+    const q = state.qty[i.id]||0;
+    $("q-"+i.id).textContent = q;
+    $("row-"+i.id).classList.toggle("picked", q > 0);
+    document.querySelector(`[data-id="${i.id}"][data-d="-1"]`).disabled = q === 0;
+    document.querySelector(`[data-id="${i.id}"][data-d="1"]`).disabled = i.cost > left;
+  });
+  $("leftoverBtn").disabled = left < 10;
+  buildSheet(e, s, left);
+}
+
+function buildSheet(e, s, left){
+  const picked = ITEMS.filter(i => (state.qty[i.id]||0) > 0);
+  const rows = picked.map(i => { const q = state.qty[i.id]; return `<tr><td>${esc(i.name)}</td><td class="n">${q}</td><td class="n">${i.cost}</td><td class="n">${fmtN(q*i.cost)}</td></tr>`; }).join("");
+  const today = new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  $("sheet").innerHTML = `
+    <h1>Adventure Doubloons Plan</h1>
+    <p class="sub">Cub Scout Pack 3751 · Popcorn 2026 · Printed ${today}</p>
+    <table class="summary"><tr>
+      <td>Scout<b>${esc(state.name || "__________")}</b></td>
+      <td>Total sales<b>${fmt$(salesCents()/100)}</b></td>
+      <td>Doubloons earned<b>${fmtN(e)}</b></td>
+      <td>Doubloons left<b>${fmtN(left)}</b></td>
+    </tr></table>
+    ${picked.length ? `<table>
+      <thead><tr><th>Prize</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Doubloons</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td colspan="3">Total spent</td><td class="n">${fmtN(s)}</td></tr></tfoot>
+    </table>` : `<p>No prizes picked yet.</p>`}
+    <ul>
+      <li>Register for Adventure prizes by November 23, 2026.</li>
+      <li>Tickets and passes must be used by December 31, 2027 unless noted. Camp Cash vouchers must be used by December 1, 2027.</li>
+      <li>Unused doubloons are forfeited. Leftovers can go into the LEGO shopping spree drawing at 10 per entry.</li>
+    </ul>`;
+}
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".stepper button"); if (!b) return;
+  const id = b.dataset.id, d = +b.dataset.d, item = ITEMS.find(i => i.id === id);
+  const cur = state.qty[id]||0;
+  if (d > 0 && item.cost > earned() - spent()) return;
+  state.qty[id] = Math.max(0, cur + d);
+  save(); render();
+});
+$("sales").addEventListener("input", ev => { state.sales = ev.target.value; save(); render(); });
+$("name").addEventListener("input", ev => { state.name = ev.target.value; save(); render(); });
+$("printBtn").addEventListener("click", () => window.print());
+$("leftoverBtn").addEventListener("click", () => {
+  const left = earned() - spent(); if (left < 10) return;
+  state.qty.lego = (state.qty.lego||0) + Math.floor(left/10); save(); render();
+});
+$("resetBtn").addEventListener("click", () => {
+  if (!confirm("Clear the name, sales and all picks?")) return;
+  state = { name:"", sales:"", qty:{} }; $("name").value = ""; $("sales").value = ""; save(); render();
+});
+
+buildList();
+$("name").value = state.name || ""; $("sales").value = state.sales || "";
+render();
+</script>
+</body>
+</html>
