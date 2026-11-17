@@ -4,8 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pinewood Derby | Cub Scout Pack 3751</title>
-<meta name="description" content="Pack 3751 Pinewood Derby schedule: workshop, weigh-in, setup, and race day.">
+<meta name="description" content="Pack 3751 Pinewood Derby (2027 theme: Space) — workshop, weigh-in, setup, race day, and the official car rules.">
 <link rel="stylesheet" href="css/styles.css">
+<style>
+.derby-hero { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+.derby-art { width: 300px; max-width: 100%; height: auto; }
+@media (max-width: 820px) { .derby-hero { grid-template-columns: 1fr; } .derby-art { display: none; } }
+.phase { font-family: var(--font-label); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-deep); margin-bottom: 4px; }
+.step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.step-head .icon { width: 36px; height: 36px; flex-shrink: 0; }
+.step-head h3 { margin: 0; }
+.step-details { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.step-details li { font-size: 14px; color: var(--ink-soft); }
+.step-details strong { color: var(--navy); font-weight: 600; }
+/* star markers on the timeline */
+.timeline-step::before { border: none; box-shadow: none; border-radius: 0; width: 26px; height: 26px; left: -36px; top: 0;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.timeline-step.done .step-date::after { content: " \00B7  Completed"; color: var(--green-deep); }
+.info-bar .value { color: var(--cream); }
+.rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 22px; }
+.rule-card { display: flex; gap: 12px; background: var(--cream-card); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: var(--radius-md); padding: 16px 18px; }
+.rule-card svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; }
+.rule-card h4 { font-size: 16px; margin-bottom: 2px; }
+.rule-card p { font-size: 13.5px; color: var(--ink-soft); }
+.space-band { height: 70px; margin-top: 8px; border-bottom: 2px solid var(--line); }
+.space-band svg { display: block; margin: 0 auto; max-width: 900px; }
+.derby-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 6px; }
+.derby-chip { font-family: var(--font-label); font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy); background: var(--cream); border: 1.5px solid var(--line); border-radius: var(--radius-pill); padding: 4px 10px; }
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -35,69 +61,181 @@
 </header>
 
 <main>
-  <section class="hero" style="padding-bottom:0;">
-    <div class="wrap">
-      <span class="eyebrow">Cub Scout Pack 3751 &middot; New Hope, MN</span>
-      <h1>The Pinewood <span class="accent">Derby</span></h1>
-      <p class="lede">A block of pine, four nails, and a lot of imagination. Here's how the road to race day breaks down.</p>
+  <section class="hero">
+    <div class="wrap derby-hero">
+      <div>
+        <span class="eyebrow">Cub Scout Pack 3751 &middot; 2027 Theme: Space</span>
+        <h1>The Pinewood <span class="accent">Derby</span></h1>
+        <p class="lede">Four wheels, a block of wood, and a galaxy of imagination. This year's theme is <strong>Space</strong> &mdash; so build a car that's out of this world.</p>
+      </div>
+      <svg class="derby-art" viewBox="0 0 300 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="150" cy="118" rx="128" ry="46" transform="rotate(-18 150 118)" stroke="#1C3A57" stroke-width="2.5" stroke-dasharray="4 9" stroke-linecap="round"/><circle cx="150" cy="118" r="34" fill="#DD7B3E" stroke="#1C3A57" stroke-width="3"/><path d="M127 104 C140 98 161 98 173 106" stroke="#C4652A" stroke-width="3" stroke-linecap="round"/><ellipse cx="150" cy="118" rx="58" ry="12" transform="rotate(-18 150 118)" stroke="#1C3A57" stroke-width="3"/><g transform="translate(250,52) rotate(35 20 20) scale(1.05)"><path d="M20 4 C26 9 27 18 25 27 H15 C13 18 14 9 20 4 Z" stroke="#1C3A57" stroke-width="2.2" stroke-linejoin="round" fill="#FDF8ED"/><circle cx="20" cy="15" r="3" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.4"/><path d="M15 21 L9 29 L15 27 Z" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.6" stroke-linejoin="round"/><path d="M25 21 L31 29 L25 27 Z" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.6" stroke-linejoin="round"/><path d="M17.5 29 L20 36 L22.5 29 Z" fill="#E8B84B"/></g><path d="M42,30 L45.92,40.08 L56,44 L45.92,47.92 L42,58 L38.08,47.92 L28,44 L38.08,40.08 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.4" stroke-linejoin="round"/><path d="M228,20 L230.24,25.759999999999998 L236,28 L230.24,30.240000000000002 L228,36 L225.76,30.240000000000002 L220,28 L225.76,25.759999999999998 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.4" stroke-linejoin="round"/><path d="M70,183 L72.52,189.48 L79,192 L72.52,194.52 L70,201 L67.48,194.52 L61,192 L67.48,189.48 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.4" stroke-linejoin="round"/><path d="M252,173 L255.64,182.36 L265,186 L255.64,189.64 L252,199 L248.36,189.64 L239,186 L248.36,182.36 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.4" stroke-linejoin="round"/><circle cx="98" cy="30" r="3" fill="#E8B84B"/><circle cx="20" cy="130" r="2.5" fill="#1C3A57"/><circle cx="285" cy="130" r="3" fill="#E8B84B"/><circle cx="160" cy="210" r="2.5" fill="#1C3A57"/><circle cx="120" cy="196" r="2" fill="#E8B84B"/></svg>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" style="padding-top:0;">
     <div class="wrap">
-      <div class="timeline">
+      <div class="info-bar">
+        <div class="item">
+          <div class="eyebrow">2027 Theme</div>
+          <div class="value">Space</div>
+          <div class="subvalue">Build something out of this world</div>
+        </div>
+        <div class="item">
+          <div class="eyebrow">Race Day</div>
+          <div class="value">Sat, Jan 23, 2027</div>
+          <div class="subvalue">Around 9:00 AM &ndash; noon</div>
+        </div>
+        <div class="item">
+          <div class="eyebrow">Setup &amp; Race Day</div>
+          <div class="value">St. Joseph Catholic Community</div>
+          <div class="subvalue">Our regular meeting location</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="timeline-step">
-          <div class="step-date">Dec 12, 2026</div>
-          <span class="icon" style="display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:8px;"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="18" y="6" width="14" height="9" rx="2" transform="rotate(45 25 10)" fill="#1C3A57"/>
-<line x1="20" y1="16" x2="8" y2="28" stroke="#DD7B3E" stroke-width="3" stroke-linecap="round"/>
-</svg></span>
-          <h3>Pinewood Derby Workshop</h3>
-          <p>Bring your block and your questions. Pack tools and helpful hands will be on-site to help scouts cut, shape, and start designing their cars.</p>
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Countdown</span>
+        <h2>Mission Timeline</h2>
+        <p>Four stops on the road to race day. Times may shift a little &mdash; we'll email families if anything changes.</p>
+      </div>
+      <div class="timeline" style="margin-top:0;">
+
+        <div class="timeline-step" data-date="2026-12-12">
+          <div class="step-date">Sat, Dec 12, 2026</div>
+          <div class="phase">Phase 1 &middot; Build</div>
+          <div class="step-head"><span class="icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 4 C26 9 27 18 25 27 H15 C13 18 14 9 20 4 Z" stroke="#1C3A57" stroke-width="2.2" stroke-linejoin="round" fill="#FDF8ED"/><circle cx="20" cy="15" r="3" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.4"/><path d="M15 21 L9 29 L15 27 Z" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.6" stroke-linejoin="round"/><path d="M25 21 L31 29 L25 27 Z" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.6" stroke-linejoin="round"/><path d="M17.5 29 L20 36 L22.5 29 Z" fill="#E8B84B"/></svg></span><h3>Pinewood Derby Workshop</h3></div>
+          <p>Get a head start on your car with help from fellow Pack families, hosted at a Pack family's home.</p>
+          <ul class="step-details">
+            <li><strong>Time:</strong> 9:00 AM &ndash; noon</li>
+            <li><strong>Where:</strong> The address will be sent to Pack families by email.</li>
+          </ul>
         </div>
 
-        <div class="timeline-step">
-          <div class="step-date">Jan 19, 2027</div>
-          <span class="icon" style="display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:8px;"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="6" y="18" width="28" height="9" rx="3" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.6"/>
-<path d="M11 18 L15 11 H25 L29 18" stroke="#1C3A57" stroke-width="1.8" fill="none"/>
-<circle cx="13" cy="28" r="3" fill="#1C3A57"/><circle cx="27" cy="28" r="3" fill="#1C3A57"/>
-</svg></span>
-          <h3>Pack Meeting &mdash; Derby Car Weigh-In</h3>
-          <p>Bring your finished car to pack meeting to get it officially weighed and checked against race specs before derby day.</p>
+        <div class="timeline-step" data-date="2027-01-19">
+          <div class="step-date">Tue, Jan 19, 2027</div>
+          <div class="phase">Phase 2 &middot; Pre-Flight Check</div>
+          <div class="step-head"><span class="icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="14" fill="#FDF8ED" stroke="#1C3A57" stroke-width="2.2"/><path d="M12.5 20.5 L18 26 L28 14.5" stroke="#DD7B3E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Pack Meeting &amp; Car Weigh-In</h3></div>
+          <p>Cars are weighed and inspected right before our pack meeting, so every car is cleared for launch.</p>
+          <ul class="step-details">
+            <li><strong>Weigh-in &amp; inspection:</strong> starts at 5:45 PM <span class="tbd-tag">Time may change</span></li>
+            <li><strong>Where:</strong> Our regular pack meeting location</li>
+          </ul>
         </div>
 
-        <div class="timeline-step">
-          <div class="step-date">Jan 22, 2027</div>
-          <span class="icon" style="display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:8px;"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="20" cy="20" r="13" stroke="#1C3A57" stroke-width="2.2"/>
-<path d="M20 12 L23 20 L20 28 L17 20 Z" fill="#DD7B3E"/>
-</svg></span>
-          <h3>Pinewood Derby Setup</h3>
-          <p>Track setup and race-day prep the evening before &mdash; volunteers welcome.</p>
+        <div class="timeline-step" data-date="2027-01-22">
+          <div class="step-date">Fri, Jan 22, 2027</div>
+          <div class="phase">Phase 3 &middot; Launch Pad Setup</div>
+          <div class="step-head"><span class="icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="16" width="8" height="8" rx="1.5" transform="rotate(45 20 20)" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.8"/><rect x="4" y="14.5" width="9" height="11" rx="1" fill="#FDF8ED" stroke="#1C3A57" stroke-width="1.8"/><rect x="27" y="14.5" width="9" height="11" rx="1" fill="#FDF8ED" stroke="#1C3A57" stroke-width="1.8"/><line x1="13" y1="20" x2="15.5" y2="20" stroke="#1C3A57" stroke-width="1.8"/><line x1="24.5" y1="20" x2="27" y2="20" stroke="#1C3A57" stroke-width="1.8"/><line x1="8.5" y1="14.5" x2="8.5" y2="25.5" stroke="#1C3A57" stroke-width="1.2"/><line x1="31.5" y1="14.5" x2="31.5" y2="25.5" stroke="#1C3A57" stroke-width="1.2"/></svg></span><h3>Pinewood Derby Setup</h3></div>
+          <p>We set up the track and get everything ready for race day. Cars can also be weighed and inspected during setup.</p>
+          <ul class="step-details">
+            <li><strong>Time:</strong> 7:15 &ndash; 8:30 PM <span class="tbd-tag">Time may change</span></li>
+            <li><strong>Where:</strong> St. Joseph Catholic Community</li>
+          </ul>
         </div>
 
-        <div class="timeline-step">
-          <div class="step-date">Jan 23, 2027</div>
-          <span class="icon" style="display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:8px;"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M14 8 H26 V16 C26 21 22.5 24 20 24 C17.5 24 14 21 14 16 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.8"/>
-<path d="M14 10 H8 C8 16 11 18 14 18" stroke="#1C3A57" stroke-width="1.8" fill="none"/>
-<path d="M26 10 H32 C32 16 29 18 26 18" stroke="#1C3A57" stroke-width="1.8" fill="none"/>
-<line x1="20" y1="24" x2="20" y2="30" stroke="#1C3A57" stroke-width="1.8"/>
-<line x1="14" y1="34" x2="26" y2="34" stroke="#1C3A57" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="20" y1="30" x2="20" y2="34" stroke="#1C3A57" stroke-width="1.8"/>
-</svg></span>
-          <h3>Race Day: The Pinewood Derby</h3>
-          <p>The big day! Scouts race their cars down the track for pack bragging rights (and maybe a trophy). Details on check-in time and heats to come.</p>
+        <div class="timeline-step" data-date="2027-01-23">
+          <div class="step-date">Sat, Jan 23, 2027</div>
+          <div class="phase">Phase 4 &middot; Launch Day</div>
+          <div class="step-head"><span class="icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 8 H26 V16 C26 21 22.5 24 20 24 C17.5 24 14 21 14 16 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.8"/><path d="M14 10 H8 C8 16 11 18 14 18" stroke="#1C3A57" stroke-width="1.8" fill="none"/><path d="M26 10 H32 C32 16 29 18 26 18" stroke="#1C3A57" stroke-width="1.8" fill="none"/><line x1="20" y1="24" x2="20" y2="34" stroke="#1C3A57" stroke-width="1.8"/><line x1="14" y1="34" x2="26" y2="34" stroke="#1C3A57" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>Race Day: The Pinewood Derby</h3></div>
+          <p>The big day! Scouts launch their cars down the track for pack bragging rights.</p>
+          <ul class="step-details">
+            <li><strong>Time:</strong> Starts around 9:00 AM and wraps up around noon</li>
+            <li><strong>Where:</strong> St. Joseph Catholic Community</li>
+            <li><strong>Cleanup:</strong> We'll need volunteers to help clean up after the race.</li>
+          </ul>
         </div>
 
       </div>
+    </div>
+  </section>
 
-      <div class="callout-row" style="margin-top:56px;">
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Race Day Honors</span>
+        <h2>Awards</h2>
+        <p>Fast cars, creative cars &mdash; there's a way for every Scout to shine.</p>
+      </div>
+      <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+
+        <div class="program-card gold">
+          <div class="top-row">
+            <span class="icon-badge"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 8 H26 V16 C26 21 22.5 24 20 24 C17.5 24 14 21 14 16 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.8"/><path d="M14 10 H8 C8 16 11 18 14 18" stroke="#1C3A57" stroke-width="1.8" fill="none"/><path d="M26 10 H32 C32 16 29 18 26 18" stroke="#1C3A57" stroke-width="1.8" fill="none"/><line x1="20" y1="24" x2="20" y2="34" stroke="#1C3A57" stroke-width="1.8"/><line x1="14" y1="34" x2="26" y2="34" stroke="#1C3A57" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+            <h3>Pack Championship Race</h3>
+          </div>
+          <p class="desc">The fastest cars in the whole Pack race for <strong>1st, 2nd, and 3rd place overall</strong>. The cars that finish 1st in each den are eligible to race in this one.</p>
+          <ul class="meta-list">
+            <li><strong>Prize:</strong> A special trophy for the top three overall.</li>
+          </ul>
+        </div>
+
+        <div class="program-card">
+          <div class="top-row">
+            <span class="icon-badge"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 5 L18 16 M27 5 L22 16" stroke="#DD7B3E" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="25" r="9" fill="#E8B84B" stroke="#1C3A57" stroke-width="2"/><path d="M20 19.5 L21.6 23.4 L25.8 23.6 L22.5 26.2 L23.6 30.2 L20 27.9 L16.4 30.2 L17.5 26.2 L14.2 23.6 L18.4 23.4 Z" fill="#FDF8ED" stroke="#1C3A57" stroke-width="1"/></svg></span>
+            <h3>Den Races</h3>
+          </div>
+          <p class="desc">The three fastest cars in each den earn <strong>1st, 2nd, and 3rd place</strong>.</p>
+          <ul class="meta-list">
+            <li><strong>Prize:</strong> A car medallion for each of the top three in every den.</li>
+          </ul>
+        </div>
+
+        <div class="program-card green">
+          <div class="top-row">
+            <span class="icon-badge"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="14" width="26" height="19" rx="2.5" fill="#FDF8ED" stroke="#1C3A57" stroke-width="2"/><path d="M14 14 V9 H26 V14" stroke="#1C3A57" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 23.5 L18.5 27.5 L26 19.5" stroke="#DD7B3E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Pack Voting</h3>
+          </div>
+          <p class="desc">Everyone gets a vote! Categories typically include <strong>Best Use of Theme</strong>, among others. Voting is split into three groups:</p>
+          <div class="derby-chips">
+            <span class="derby-chip">Lions / Tigers</span>
+            <span class="derby-chip">Wolves / Bears</span>
+            <span class="derby-chip">Webelos / AOLs</span>
+          </div>
+          <ul class="meta-list">
+            <li>Categories are subject to change.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Official Rules</span>
+        <h2>Pre-Flight Inspection</h2>
+        <p>Every car has to pass inspection to qualify for the race. These are Scouting America's general car-building rules from the Cub Scout Leader How-To Book. Pack 3751 hasn't added any rules of its own at this time.</p>
+      </div>
+      <div class="info-bar">
+        <div class="item">
+          <div class="eyebrow">Max Width</div>
+          <div class="value" style="font-size:30px;">2&frac34; in</div>
+        </div>
+        <div class="item">
+          <div class="eyebrow">Max Length</div>
+          <div class="value" style="font-size:30px;">7 in</div>
+        </div>
+        <div class="item">
+          <div class="eyebrow">Max Weight</div>
+          <div class="value" style="font-size:30px;">5 oz</div>
+        </div>
+      </div>
+      <div class="rule-grid">
+        <div class="rule-card"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#3C6B4A" stroke-width="2"/><path d="M7 12.5 L10.5 16 L17 8.5" stroke="#3C6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4>Kit parts only</h4><p>Axles, wheels, and body must come from the kit. Extra wheels can be purchased separately.</p></div></div>
+        <div class="rule-card"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#3C6B4A" stroke-width="2"/><path d="M7 12.5 L10.5 16 L17 8.5" stroke="#3C6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4>No bearings</h4><p>Wheel bearings, washers, and bushings are prohibited.</p></div></div>
+        <div class="rule-card"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#3C6B4A" stroke-width="2"/><path d="M7 12.5 L10.5 16 L17 8.5" stroke="#3C6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4>Lubrication</h4><p>No oil. Axles may be lubricated with powdered graphite or silicone.</p></div></div>
+        <div class="rule-card"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#3C6B4A" stroke-width="2"/><path d="M7 12.5 L10.5 16 L17 8.5" stroke="#3C6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4>No springs</h4><p>The car can't ride on any kind of spring.</p></div></div>
+        <div class="rule-card"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#3C6B4A" stroke-width="2"/><path d="M7 12.5 L10.5 16 L17 8.5" stroke="#3C6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4>Free-wheeling</h4><p>No starting devices &mdash; the car must roll freely.</p></div></div>
+        <div class="rule-card"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#3C6B4A" stroke-width="2"/><path d="M7 12.5 L10.5 16 L17 8.5" stroke="#3C6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4>Nothing loose</h4><p>No loose materials of any kind are allowed in the car.</p></div></div>
+      </div>
+      <div class="callout-row" style="margin-top:36px;">
         <div class="callout">
-          <div class="eyebrow">Rules &amp; Kit Info</div>
-          <p>Official car dimensions, weight limits, and wheel/axle rules will be shared closer to the workshop date. <span class="tbd-tag">Coming soon</span></p>
+          <div class="eyebrow">Scouts Build, Parents Help</div>
+          <p>We expect Scouts to do as much of the work on their car as they can. For safety reasons, parents will need to pitch in too.</p>
         </div>
         <div class="callout">
           <div class="eyebrow">Questions</div>
@@ -107,18 +245,7 @@
     </div>
   </section>
 </main>
-<div class="wrap"><div class="trail-band"><svg viewBox="0 0 900 60" width="100%" height="60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<line x1="0" y1="46" x2="900" y2="46" stroke="#D8CBA8" stroke-width="2"/>
-<g transform="translate(30,14)"><path d="M6 32 L18 8 L30 32Z" fill="#2C5038"/><path d="M6 24 L18 34 L30 24Z" fill="#3C6B4A"/></g>
-<g transform="translate(120,16)"><path d="M4 26 L20 4 L36 26" stroke="#1C3A57" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 26 L20 14 L28 26" stroke="#DD7B3E" stroke-width="2.4" fill="none" stroke-linecap="round"/><line x1="2" y1="26" x2="38" y2="26" stroke="#1C3A57" stroke-width="2.4" stroke-linecap="round"/></g>
-<g transform="translate(220,18)"><path d="M12 4 C16 12 8 14 12 22 C16 18 18 20 16 26" stroke="#DD7B3E" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="2" y1="26" x2="10" y2="18" stroke="#1C3A57" stroke-width="2.2" stroke-linecap="round"/><line x1="22" y1="26" x2="14" y2="18" stroke="#1C3A57" stroke-width="2.2" stroke-linecap="round"/></g>
-<g transform="translate(330,26)"><path d="M2 8 C8 14 26 14 32 8 C26 6 8 6 2 8Z" fill="#DD7B3E"/></g>
-<g transform="translate(430,14)"><circle cx="16" cy="16" r="12" stroke="#1C3A57" stroke-width="2"/><path d="M16 9 L18.5 16 L16 23 L13.5 16Z" fill="#DD7B3E"/></g>
-<g transform="translate(520,14)"><line x1="4" y1="30" x2="24" y2="4" stroke="#1C3A57" stroke-width="2.2" stroke-linecap="round"/></g>
-<g transform="translate(600,10)"><path d="M6 30 L20 6 L34 30" stroke="#1C3A57" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="30" x2="36" y2="30" stroke="#1C3A57" stroke-width="2.2" stroke-linecap="round"/></g>
-<g transform="translate(700,20)"><line x1="18" y1="2" x2="18" y2="20" stroke="#1C3A57" stroke-width="1.8"/><line x1="6" y1="10" x2="30" y2="10" stroke="#1C3A57" stroke-width="1.8"/><line x1="10" y1="4" x2="26" y2="16" stroke="#1C3A57" stroke-width="1.8"/><line x1="26" y1="4" x2="10" y2="16" stroke="#1C3A57" stroke-width="1.8"/></g>
-<g transform="translate(800,14)"><path d="M8 4 L14 20 L2 20 Z" fill="#2C5038"/><line x1="8" y1="20" x2="8" y2="26" stroke="#3C6B4A" stroke-width="1.6"/></g>
-</svg></div></div><footer class="site-footer">
+<div class="wrap"><div class="space-band"><svg viewBox="0 0 900 64" width="100%" height="64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M40,21 L42.52,27.48 L49,30 L42.52,32.52 L40,39 L37.48,32.52 L31,30 L37.48,27.48 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.4" stroke-linejoin="round"/><path d="M210,34 L211.68,38.32 L216,40 L211.68,41.68 L210,46 L208.32,41.68 L204,40 L208.32,38.32 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.4" stroke-linejoin="round"/><path d="M430,14 L432.24,19.759999999999998 L438,22 L432.24,24.240000000000002 L430,30 L427.76,24.240000000000002 L422,22 L427.76,19.759999999999998 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.4" stroke-linejoin="round"/><path d="M640,32 L641.68,36.32 L646,38 L641.68,39.68 L640,44 L638.32,39.68 L634,38 L638.32,36.32 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.4" stroke-linejoin="round"/><path d="M860,17 L862.52,23.48 L869,26 L862.52,28.52 L860,35 L857.48,28.52 L851,26 L857.48,23.48 Z" fill="#E8B84B" stroke="#1C3A57" stroke-width="1.4" stroke-linejoin="round"/><g transform="translate(95,12)"><circle cx="20" cy="20" r="11" fill="#DD7B3E" stroke="#1C3A57" stroke-width="2"/><ellipse cx="20" cy="20" rx="19" ry="5" transform="rotate(-20 20 20)" stroke="#1C3A57" stroke-width="2"/></g><g transform="translate(275,8) rotate(30 20 20)"><path d="M20 4 C26 9 27 18 25 27 H15 C13 18 14 9 20 4 Z" stroke="#1C3A57" stroke-width="2.2" stroke-linejoin="round" fill="#FDF8ED"/><circle cx="20" cy="15" r="3" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.4"/><path d="M15 21 L9 29 L15 27 Z" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.6" stroke-linejoin="round"/><path d="M25 21 L31 29 L25 27 Z" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.6" stroke-linejoin="round"/><path d="M17.5 29 L20 36 L22.5 29 Z" fill="#E8B84B"/></g><g transform="translate(350,16)"><path d="M26 6 A14 14 0 1 0 26 34 A11 11 0 0 1 26 6 Z" fill="#1C3A57"/></g><g transform="translate(520,12)"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="16" width="8" height="8" rx="1.5" transform="rotate(45 20 20)" fill="#DD7B3E" stroke="#1C3A57" stroke-width="1.8"/><rect x="4" y="14.5" width="9" height="11" rx="1" fill="#FDF8ED" stroke="#1C3A57" stroke-width="1.8"/><rect x="27" y="14.5" width="9" height="11" rx="1" fill="#FDF8ED" stroke="#1C3A57" stroke-width="1.8"/><line x1="13" y1="20" x2="15.5" y2="20" stroke="#1C3A57" stroke-width="1.8"/><line x1="24.5" y1="20" x2="27" y2="20" stroke="#1C3A57" stroke-width="1.8"/><line x1="8.5" y1="14.5" x2="8.5" y2="25.5" stroke="#1C3A57" stroke-width="1.2"/><line x1="31.5" y1="14.5" x2="31.5" y2="25.5" stroke="#1C3A57" stroke-width="1.2"/></svg></g><g transform="translate(735,14)"><circle cx="16" cy="16" r="9" fill="#E8B84B" stroke="#1C3A57" stroke-width="2"/><circle cx="13" cy="14" r="2" fill="#C4652A"/></g><circle cx="160" cy="18" r="2" fill="#1C3A57"/><circle cx="320" cy="50" r="2" fill="#E8B84B"/><circle cx="580" cy="12" r="2" fill="#1C3A57"/><circle cx="700" cy="52" r="2.5" fill="#E8B84B"/><circle cx="800" cy="46" r="2" fill="#1C3A57"/></svg></div></div><footer class="site-footer">
   <div class="wrap">
     <hr class="dash-divider">
     <div class="footer-inner">
@@ -138,5 +265,15 @@
   </div>
 </footer>
 
+<script>
+// Steps that have already happened are marked complete automatically.
+(function () {
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  document.querySelectorAll('.timeline-step[data-date]').forEach(function (el) {
+    var p = el.getAttribute('data-date').split('-');
+    if (new Date(+p[0], +p[1] - 1, +p[2]) < today) el.classList.add('done');
+  });
+})();
+</script>
 </body>
 </html>
