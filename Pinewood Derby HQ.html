@@ -1,0 +1,571 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pinewood Derby HQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<style>
+/* Layout: blue starting-gate bar on top, one working column; Race Control splits heat entry | standings and stacks on narrow screens */
+:root{
+  --bg:#edf0f5; --surface:#ffffff; --surface-2:#f5f7fb; --ink:#14203a; --muted:#57637b; --line:#d5dbe7;
+  --blue:#1c4e8f; --on-blue:#ffffff; --gold:#f0b400; --on-gold:#2a1f00; --gold-text:#8a6400;
+  --good:#1b7a4a; --bad:#b42318; --wood:#d8b98c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1320; --surface:#152036; --surface-2:#1a2741; --ink:#e7ecf5; --muted:#9ba7be; --line:#2a3956;
+  --blue:#2a5ea6; --on-blue:#ffffff; --gold:#f4c430; --on-gold:#2a1f00; --gold-text:#f4c430;
+  --good:#52c58c; --bad:#ff8074; --wood:#7d6342; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1320; --surface:#152036; --surface-2:#1a2741; --ink:#e7ecf5; --muted:#9ba7be; --line:#2a3956;
+  --blue:#2a5ea6; --on-blue:#ffffff; --gold:#f4c430; --on-gold:#2a1f00; --gold-text:#f4c430;
+  --good:#52c58c; --bad:#ff8074; --wood:#7d6342; color-scheme:dark}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--blue)}
+h1,h2,h3{font-family:var(--display);letter-spacing:.01em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:1.6rem} h3{font-size:1.25rem}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--blue);color:var(--on-blue);
+  background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.06) 22px 24px)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.flag{width:28px;height:28px;flex:none;border-radius:4px;background:
+  conic-gradient(#fff 0 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/14px 14px;box-shadow:0 0 0 2px var(--gold)}
+.ev{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1;text-transform:uppercase;letter-spacing:.03em}
+.md{font-size:.8rem;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.stack{display:grid;gap:12px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
+.btn.gold{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:inherit;border-color:rgba(255,255,255,.45)}
+.btn.danger{color:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label.f{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+input[type=text],input[type=number],input[type=password],select,textarea{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
+textarea{min-height:70px;font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600;background:var(--surface-2);border:1px solid var(--line);white-space:nowrap}
+.chip.done{color:var(--good);border-color:currentColor}
+.chip.live{color:var(--gold-text);border-color:currentColor}
+.pin{display:inline-flex;align-items:center;gap:4px;background:var(--gold);color:var(--on-gold);border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.trophy{background:var(--blue);color:var(--on-blue)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:none;background:transparent;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;color:var(--muted);font-family:var(--display);font-size:1.15rem;letter-spacing:.02em}
+.tab[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.races{display:flex;gap:8px;flex-wrap:wrap}
+.race-btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;min-height:44px}
+.race-btn[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.race-btn b{display:block;font-family:var(--display);font-size:1.1rem}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+td.r,th.r{text-align:right}
+tr.sel td{background:var(--surface-2)}
+.lanes{display:grid;gap:8px}
+.lane{display:grid;grid-template-columns:52px 56px minmax(0,1fr) 120px;gap:10px;align-items:center;background:var(--surface-2);border-radius:10px;padding:8px;
+  border-left:6px solid var(--wood)}
+.lane-n{font-family:var(--display);font-weight:800;font-size:1.5rem;text-align:center}
+.lane input{font-size:1.25rem;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lane.empty{opacity:.5}
+.thumb{width:56px;height:42px;border-radius:6px;object-fit:cover;background:var(--line);display:block}
+.carno{font-family:var(--display);font-weight:800;font-size:1.2rem}
+.grid-cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.racer{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;text-align:left}
+.racer img,.racer .ph{width:72px;height:54px;border-radius:6px;object-fit:cover}
+.ph{display:grid;place-items:center;background:var(--surface-2);color:var(--muted)}
+.ph svg{width:60%;height:auto}
+.photo-pick{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:center}
+.photo-pick img,.photo-pick .ph{width:160px;height:120px;border-radius:10px;object-fit:cover}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.banner{border-radius:10px;padding:10px 14px;background:var(--surface-2);border:1px dashed var(--line)}
+.banner.warn{border-color:var(--bad);color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tile{display:grid;gap:8px;text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-height:150px}
+.tile:hover{border-color:var(--blue)}
+.tile h2{font-size:1.8rem}
+.tile .where{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--gold-text)}
+.den-counts{display:flex;gap:8px;flex-wrap:wrap}
+/* kiosk */
+.kiosk{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+.k-head{background:var(--blue);color:var(--on-blue);text-align:center;padding-block:18px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.k-head h1{font-size:2.4rem;text-transform:uppercase;letter-spacing:.03em}
+.k-body{padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1100px;margin:0 auto;width:100%;box-sizing:border-box}
+.k-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.k-choice{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:28px 20px;font-family:var(--display);font-size:1.9rem;font-weight:700;cursor:pointer;min-height:120px}
+.k-choice:hover{border-color:var(--blue)}
+.k-cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.k-car{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;display:grid;gap:6px}
+.k-car img,.k-car .ph{width:100%;aspect-ratio:4/3;max-width:100%;border-radius:10px;object-fit:cover}
+.k-car .carno{font-size:1.8rem;text-align:center}
+.k-confirm{display:grid;gap:18px;justify-items:center;text-align:center}
+.k-confirm img,.k-confirm .ph{width:min(520px,100%);aspect-ratio:4/3;border-radius:16px;object-fit:cover}
+.k-foot{display:flex;justify-content:space-between;align-items:center;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.k-staff{background:transparent;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;padding:12px}
+.k-big{font-family:var(--display);font-size:3rem;font-weight:800}
+/* overlays */
+.overlay{position:fixed;inset:0;background:rgba(5,10,20,.55);display:grid;place-items:center;z-index:20;padding:16px}
+.dialog{background:var(--surface);border-radius:16px;padding:22px;width:min(380px,100%);display:grid;gap:14px;box-sizing:border-box}
+.pin-dots{display:flex;gap:10px;justify-content:center;min-height:22px}
+.pin-dots span{width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keypad button{min-height:58px;font-size:1.5rem;font-weight:700;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:30;font-weight:600;max-width:calc(100% - 32px)}
+.award-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.award-line{display:grid;grid-template-columns:auto 56px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.award-line:last-child{border-bottom:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div id="app"></div>
+<div id="layer"></div>
+
+<script>
+/* ===== constants ===== */
+const DENS=[["lions","Lions"],["tigers","Tigers"],["wolves","Wolves"],["bears","Bears"],["webelos","Webelos"],["aol","Arrow of Light"],["others","Others"]].map(([k,n])=>({k,n}));
+const DEN=Object.fromEntries(DENS.map(d=>[d.k,d]));
+const SCOUT=DENS.filter(d=>d.k!=="others").map(d=>d.k);
+const GROUPS=[{k:"lt",n:"Lions & Tigers",dens:["lions","tigers"]},{k:"wb",n:"Wolves & Bears",dens:["wolves","bears"]},{k:"wa",n:"Webelos & Arrow of Light",dens:["webelos","aol"]},{k:"ot",n:"Others",dens:["others"]}];
+const DNF=9.999;
+const DEFAULTS={eventName:"Pinewood Derby",lanes:4,categories:[{id:"theme",name:"Best Use of Theme"}],votingOpen:false,pinHash:""};
+const raceName=k=>k==="pack"?"Pack Race":(DEN[k]?.n||k);
+const CAR_SVG='<svg viewBox="0 0 64 28" aria-hidden="true"><path fill="currentColor" d="M4 18c0-3 2-5 6-6l14-6h14c5 0 9 3 13 6l7 1c2 0 3 2 3 4v3H4z"/><circle cx="16" cy="22" r="5" fill="currentColor"/><circle cx="48" cy="22" r="5" fill="currentColor"/></svg>';
+
+/* ===== pure logic ===== */
+function schedule(ids,L){
+  const N=ids.length,out=[];
+  if(!N)return out;
+  if(N<L){for(let i=0;i<L;i++){const lanes=Array(L).fill("");ids.forEach((id,c)=>{lanes[(c+i)%L]=id});out.push(lanes)}return out}
+  const s=Math.max(1,Math.floor(N/L));
+  for(let i=0;i<N;i++){const lanes=[];for(let l=0;l<L;l++)lanes.push(ids[(i+l*s)%N]);out.push(lanes)}
+  return out;
+}
+function standings(hs){
+  const per=new Map();
+  for(const h of hs){(h.lanes||[]).forEach((id,l)=>{if(!id)return;if(!per.has(id))per.set(id,{id,times:[],sched:0});const p=per.get(id);p.sched++;
+    if(h.status==="done"){const t=h.times?.[l];p.times.push(typeof t==="number"&&t>0?t:DNF)}})}
+  const rows=[...per.values()].map(p=>{const n=p.times.length;const avg=n?p.times.reduce((a,b)=>a+b,0)/n:null;
+    return {...p,runs:n,avg,key:avg==null?null:Math.round(avg*1000),best:n?Math.min(...p.times):null}});
+  rows.sort((a,b)=>(a.key==null)-(b.key==null)||(a.key??0)-(b.key??0));
+  let prev=null,rank=0;
+  rows.forEach((r,i)=>{if(r.key==null){r.rank=null;return}if(r.key!==prev){rank=i+1;prev=r.key}r.rank=rank});
+  rows.forEach(r=>{r.tied=r.rank!=null&&rows.filter(x=>x.rank===r.rank).length>1});
+  return rows;
+}
+function parseTimer(text,L){
+  const out=Array(L).fill(null);let hit=false,m;
+  const re=/(?:^|[^A-Za-z0-9])([A-Ha-h1-8])\s*[=:]\s*(\d{1,2}\.\d{2,4})/g;
+  while((m=re.exec(text))){const c=m[1].toUpperCase();const lane=/\d/.test(c)?+c-1:c.charCodeAt(0)-65;if(lane<L){out[lane]=+m[2];hit=true}}
+  if(!hit){(text.match(/\d{1,2}\.\d{2,4}/g)||[]).slice(0,L).forEach((n,i)=>{out[i]=+n;hit=true})}
+  return hit?out:null;
+}
+function tally(ballots,cat,grp){
+  const c={};for(const b of ballots)if(b.category===cat&&b.group===grp)c[b.racerId]=(c[b.racerId]||0)+1;
+  const rows=Object.entries(c).map(([id,n])=>({id,n})).sort((a,b)=>b.n-a.n);
+  let prev=null,rank=0;rows.forEach((r,i)=>{if(r.n!==prev){rank=i+1;prev=r.n}r.rank=rank});return rows;
+}
+const fmt=t=>t==null?"—":(t>=DNF?"DNF":t.toFixed(3));
+
+/* ===== state ===== */
+const S={racers:{},heats:{},ballots:[],settings:null,got:new Set(),status:"connecting"};
+let db=null,assets=null,unlocked=false;
+let mode=lsGet("mode")||"home";
+if(!["home","register","kiosk","control"].includes(mode))mode="home";
+if(mode!=="kiosk")mode="home"; // staff screens always ask for the PIN again after a reload
+const ui={tab:"races",race:"lions",heatSel:{},times:{},reg:null,k:{step:"cat"},pin:null,confirm:null,toast:"",timerText:"",serialLog:""};
+
+function lsGet(k){try{return localStorage.getItem("derby."+k)}catch{return null}}
+function lsSet(k,v){try{localStorage.setItem("derby."+k,v)}catch{}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const settings=()=>({...DEFAULTS,...(S.settings||{})});
+const racerList=()=>Object.values(S.racers).sort((a,b)=>(parseInt(a.carNumber)||0)-(parseInt(b.carNumber)||0));
+const denRacers=k=>racerList().filter(r=>r.den===k);
+const heatsOf=race=>Object.values(S.heats).filter(h=>h.race===race).sort((a,b)=>a.idx-b.idx);
+const raceDone=race=>{const hs=heatsOf(race);return hs.length>0&&hs.every(h=>h.status==="done")};
+const photoUrl=r=>r&&r.photoId?"/_blob/"+r.photoId:null;
+function photo(r,cls=""){const u=photoUrl(r);return u?`<img class="${cls}" src="${esc(u)}" alt="Car ${esc(r.carNumber)}" loading="lazy">`:`<div class="ph ${cls}">${CAR_SVG}</div>`}
+function qualifiers(){
+  const q=[],waiting=[];
+  for(const k of SCOUT){if(!denRacers(k).length&&!heatsOf(k).length)continue;
+    if(!raceDone(k)){waiting.push(k);continue}
+    standings(heatsOf(k)).filter(r=>r.rank===1).forEach(r=>q.push({id:r.id,den:k}))}
+  return {q,waiting};
+}
+function toast(msg){ui.toast=msg;renderLayer();clearTimeout(toast.t);toast.t=setTimeout(()=>{ui.toast="";renderLayer()},3200)}
+
+/* ===== render ===== */
+const app=document.getElementById("app"),layer=document.getElementById("layer");
+function render(){
+  const a=document.activeElement,fid=a&&a.id;let ss=null,se=null;try{ss=a.selectionStart;se=a.selectionEnd}catch{}
+  app.innerHTML=mode==="kiosk"?vKiosk():mode==="register"?vShell("Racer registration",vRegister()):mode==="control"?vShell("Race control",vControl()):vShell("Choose this device's job",vHome());
+  if(fid){const el=document.getElementById(fid);if(el&&el.type!=="file"){el.focus();try{if(ss!=null)el.setSelectionRange(ss,se)}catch{}}}
+  renderLayer();
+}
+function renderLayer(){
+  let h="";
+  if(ui.pin){const p=ui.pin;h+=`<div class="overlay"><div class="dialog" role="dialog" aria-label="Enter PIN">
+    <h2>${esc(p.title)}</h2><p class="muted small" style="margin:0">${esc(p.hint||"")}</p>
+    <div class="pin-dots" aria-label="${p.value.length} digits entered">${"<span></span>".repeat(p.value.length)}</div>
+    ${p.error?`<div class="banner warn small">${esc(p.error)}</div>`:""}
+    <div class="keypad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-act="pin-digit" data-v="${d}">${d}</button>`).join("")}
+    <button data-act="pin-cancel" style="font-size:1rem">Cancel</button><button data-act="pin-digit" data-v="0">0</button><button data-act="pin-del" style="font-size:1rem">Delete</button></div>
+    <button class="btn primary" data-act="pin-ok">${p.stage==="confirm"?"Confirm PIN":"OK"}</button></div></div>`}
+  if(ui.confirm){h+=`<div class="overlay"><div class="dialog" role="dialog"><h2>${esc(ui.confirm.title)}</h2><p style="margin:0">${esc(ui.confirm.msg)}</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-act="cf-no">Cancel</button><button class="btn primary ${ui.confirm.danger?"danger":""}" data-act="cf-yes">${esc(ui.confirm.yes||"Yes")}</button></div></div></div>`}
+  if(ui.toast)h+=`<div class="toast" role="status">${esc(ui.toast)}</div>`;
+  layer.innerHTML=h;
+}
+function vShell(sub,body){
+  const st=S.status==="nodb"?`<div class="banner warn">The race database isn't available in this view. Open the page from Claude while signed in to save racers, heats and votes.</div>`
+    :S.status==="slow"?`<div class="banner warn">Still waiting for the race database. Check the internet connection; everything will fill in once it answers.</div>`:"";
+  return `<header class="bar"><div class="bar-in"><div class="brand"><span class="flag" aria-hidden="true"></span><div style="min-width:0"><div class="ev">${esc(settings().eventName)}</div><div class="md">${esc(sub)}</div></div></div>
+  ${mode!=="home"?`<button class="btn ghost" data-act="home">Switch mode</button>`:""}</div></header><main class="wrap">${st}${body}</main>`;
+}
+
+/* --- home --- */
+function vHome(){
+  const counts=DENS.map(d=>`<span class="chip">${esc(d.n)} <b class="num">${denRacers(d.k).length}</b></span>`).join("");
+  return `<div class="tiles">
+   <button class="tile" data-act="go" data-v="register"><span class="where">iPad · before race day</span><h2>Register racers</h2><span class="muted">Add each Scout's name, den, car number and a photo of the car.</span></button>
+   <button class="tile" data-act="go" data-v="kiosk"><span class="where">iPad · race day</span><h2>Voting kiosk</h2><span class="muted">Locks the iPad to voting only. Leaving it needs the staff PIN.</span></button>
+   <button class="tile" data-act="go" data-v="control"><span class="where">Mac · race day</span><h2>Race control</h2><span class="muted">Schedule heats, enter timer results, see winners, the Pack race and vote counts.</span></button>
+  </div>
+  <section class="card stack"><div class="row between"><h3>Registered racers</h3><span class="muted small num">${racerList().length} total</span></div><div class="den-counts">${counts}</div>
+  ${settings().pinHash?"":`<p class="muted small" style="margin:0">The first time you open Register or Race control you'll create a staff PIN. It protects everything except voting.</p>`}</section>`;
+}
+
+/* --- register --- */
+function nextNumber(){return String(racerList().reduce((m,r)=>Math.max(m,parseInt(r.carNumber)||0),0)+1)}
+function vRegister(){
+  const d=ui.reg;let form;
+  if(d){
+    const lockedNote=heatsOf(d.den).length?`<div class="banner warn small">${esc(DEN[d.den].n)} heats are already scheduled. After saving, use Race control to reschedule so this car is included.</div>`:"";
+    form=`<section class="card stack"><h2>${d.id?"Edit racer":"New racer"}</h2>${lockedNote}
+    <div class="photo-pick">${d.photoId?photo({photoId:d.photoId,carNumber:d.carNumber}):`<div class="ph">${CAR_SVG}</div>`}
+      <div class="stack">${assets?`<label class="btn" for="regPhoto" style="text-align:center">${d.busy?"Uploading photo…":d.photoId?"Retake photo":"Take or choose photo"}</label>
+      <input id="regPhoto" type="file" accept="image/*" hidden>`:`<span class="muted small">Photos can be added by the page's owner or an editor.</span>`}
+      <span class="muted small">On the iPad this offers the camera or your photo library.</span></div></div>
+    <div class="form-grid">
+      <label class="f">Racer name<input id="regName" type="text" data-reg="name" value="${esc(d.name)}" autocomplete="off"></label>
+      <label class="f">Den<select id="regDen" data-reg="den">${DENS.map(x=>`<option value="${x.k}" ${x.k===d.den?"selected":""}>${esc(x.n)}</option>`).join("")}</select></label>
+      <label class="f">Car number<input id="regNum" type="text" inputmode="numeric" data-reg="carNumber" value="${esc(d.carNumber)}"></label>
+    </div>
+    ${d.error?`<div class="banner warn small">${esc(d.error)}</div>`:""}
+    <div class="row between"><div class="row"><button class="btn primary" data-act="reg-save" ${d.busy?"disabled":""}>Save racer</button><button class="btn" data-act="reg-cancel">Cancel</button></div>
+    ${d.id?`<button class="btn danger" data-act="reg-del">Remove racer</button>`:""}</div></section>`;
+  }else form=`<div class="row"><button class="btn gold" data-act="reg-new">Add a racer</button><span class="muted small">Tap a car below to edit it.</span></div>`;
+  const list=DENS.map(dn=>{const rs=denRacers(dn.k);return `<section class="stack"><div class="row between"><h3>${esc(dn.n)}</h3><span class="muted small num">${rs.length} racer${rs.length===1?"":"s"}</span></div>
+    ${rs.length?`<div class="grid-cars">${rs.map(r=>`<button class="racer" data-act="reg-edit" data-v="${esc(r.id)}">${photo(r)}<span style="min-width:0"><span class="carno">#${esc(r.carNumber)}</span><br><span class="small">${esc(r.name)}</span></span></button>`).join("")}</div>`:`<p class="muted small" style="margin:0">No racers yet.</p>`}</section>`}).join("");
+  return form+`<section class="card stack">${list}</section>`;
+}
+
+/* --- control --- */
+function vControl(){
+  const tabs=[["races","Den races"],["pack","Pack race"],["voting","Voting"],["awards","Awards"],["setup","Setup"]];
+  const t=`<nav class="tabs" role="tablist">${tabs.map(([k,n])=>`<button class="tab" role="tab" aria-selected="${ui.tab===k}" data-act="tab" data-v="${k}">${n}</button>`).join("")}</nav>`;
+  const body=ui.tab==="races"?vRaces():ui.tab==="pack"?vPack():ui.tab==="voting"?vVoting():ui.tab==="awards"?vAwards():vSetup();
+  return t+body;
+}
+function raceStatus(k){const hs=heatsOf(k);if(!hs.length)return `<span class="chip">Not scheduled</span>`;const d=hs.filter(h=>h.status==="done").length;
+  return d===hs.length?`<span class="chip done">Finished</span>`:`<span class="chip live num">${d}/${hs.length} heats</span>`}
+function vRaces(){
+  const pick=`<div class="races">${DENS.map(d=>`<button class="race-btn" aria-pressed="${ui.race===d.k}" data-act="race" data-v="${d.k}"><b>${esc(d.n)}</b>${raceStatus(d.k)}</button>`).join("")}</div>`;
+  return pick+vRace(ui.race,denRacers(ui.race).map(r=>r.id));
+}
+function vRace(race,entrantIds){
+  const hs=heatsOf(race),L=settings().lanes;
+  if(!hs.length){
+    const n=entrantIds.length,hc=schedule(entrantIds,L).length;
+    return `<section class="card stack"><h2>${esc(raceName(race))}</h2>
+     ${n?`<p style="margin:0">${n} car${n===1?"":"s"} entered. Every car runs once in each of the ${L} lanes and its average time decides the order: <b class="num">${hc}</b> heat${hc===1?"":"s"}.</p>
+     <div class="grid-cars">${entrantIds.map(id=>S.racers[id]).filter(Boolean).map(r=>`<div class="racer" style="cursor:default">${photo(r)}<span><span class="carno">#${esc(r.carNumber)}</span><br><span class="small">${esc(r.name)}</span></span></div>`).join("")}</div>
+     <div><button class="btn primary" data-act="sched" data-v="${race}">Schedule ${hc} heats</button></div>`
+     :`<p class="muted" style="margin:0">${race==="pack"?"No qualifiers yet.":"No racers registered in this den."}</p>`}</section>`;
+  }
+  const sel=S.heats[ui.heatSel[race]]?.race===race?S.heats[ui.heatSel[race]]:(hs.find(h=>h.status!=="done")||hs[hs.length-1]);
+  const rows=standings(hs),done=raceDone(race),anyTimes=hs.some(h=>h.status==="done");
+  const draft=ui.times[sel.id]||(sel.times||[]).map(t=>t==null?"":t<0?"DNF":t.toFixed(3));
+  const lanes=sel.lanes.map((id,l)=>{const r=S.racers[id];if(!id)return `<div class="lane empty"><span class="lane-n">${l+1}</span><span></span><span class="muted small">Empty lane</span><span></span></div>`;
+    return `<div class="lane"><span class="lane-n">${l+1}</span>${r?photo(r,"thumb"):`<span class="ph thumb"></span>`}<span style="min-width:0"><span class="carno">#${esc(r?.carNumber??"?")}</span> <span class="small">${esc(r?.name??"Removed racer")}</span></span>
+    <input id="t_${sel.id}_${l}" type="text" inputmode="decimal" placeholder="0.000" aria-label="Lane ${l+1} time" data-heat="${sel.id}" data-lane="${l}" value="${esc(draft[l]??"")}"></div>`}).join("");
+  const i=hs.indexOf(sel);
+  const entry=`<section class="card stack"><div class="row between"><h2>${esc(raceName(race))} · Heat ${i+1} <span class="muted num" style="font-size:1rem">of ${hs.length}</span></h2>${sel.status==="done"?`<span class="chip done">Saved</span>`:`<span class="chip live">Up next</span>`}</div>
+    <div class="lanes">${lanes}</div>
+    <p class="muted small" style="margin:0">Type seconds (like 2.845). Type DNF if a car doesn't finish; it counts as ${DNF}s.</p>
+    <div class="row between"><div class="row"><button class="btn" data-act="heat-go" data-v="${hs[i-1]?.id||""}" ${i>0?"":"disabled"}>Previous</button><button class="btn" data-act="heat-go" data-v="${hs[i+1]?.id||""}" ${i<hs.length-1?"":"disabled"}>Next</button></div>
+    <button class="btn primary" data-act="heat-save" data-v="${sel.id}">${sel.status==="done"?"Save changes":"Save heat"}</button></div>
+    <details class="stack"><summary style="cursor:pointer;font-weight:600">Timer input</summary>
+      <div class="stack" style="margin-top:10px">
+      <div class="row"><button class="btn" data-act="timer-connect">Connect USB timer</button><span class="muted small">${esc(ui.serialLog||"Times from the timer fill the boxes above; you still press Save.")}</span></div>
+      <label class="f">Or paste the timer's output for this heat<textarea id="timerPaste" data-timer="1" placeholder="A=2.845 B=2.901 C=2.877 D=3.012">${esc(ui.timerText)}</textarea></label>
+      <div><button class="btn" data-act="timer-fill" data-v="${sel.id}">Fill lanes from pasted text</button></div></div></details>
+  </section>`;
+  const scout=SCOUT.includes(race),isPack=race==="pack";
+  const badge=r=>{if(r.rank==null)return"";if(isPack&&r.rank<=3)return `<span class="pin trophy">${["1st","2nd","3rd"][r.rank-1]} trophy</span>`;
+    if(scout&&r.rank<=3)return `<span class="pin">Pin</span>${r.rank===1?` <span class="pin trophy">Pack race</span>`:""}`;return ""};
+  const table=`<section class="card stack"><div class="row between"><h2>Standings</h2>${done?`<span class="chip done">Final</span>`:`<span class="chip live">In progress</span>`}</div>
+   <div class="tbl-wrap"><table><thead><tr><th>Place</th><th>Car</th><th class="r">Runs</th><th class="r">Average</th><th class="r">Best</th><th></th></tr></thead><tbody>
+   ${rows.map(r=>{const x=S.racers[r.id];return `<tr><td class="num"><b>${r.rank??"–"}</b>${r.tied?` <span class="chip">tie</span>`:""}</td><td><span class="carno">#${esc(x?.carNumber??"?")}</span> <span class="small">${esc(x?.name??"Removed racer")}</span></td>
+   <td class="r num">${r.runs}/${r.sched}</td><td class="r num"><b>${fmt(r.avg)}</b></td><td class="r num">${fmt(r.best)}</td><td>${badge(r)}</td></tr>`}).join("")}
+   </tbody></table></div>
+   ${done&&rows.some(r=>r.tied&&r.rank<=3)?`<div class="banner small">There's a tie in the top 3. Everyone tied for a spot earns it${isPack?"; for trophies you may want a run-off heat":""}.</div>`:""}</section>`;
+  const list=`<section class="card stack"><h3>All heats</h3><div class="tbl-wrap"><table><thead><tr><th>Heat</th>${Array.from({length:L},(_,l)=>`<th>Lane ${l+1}</th>`).join("")}<th></th></tr></thead><tbody>
+   ${hs.map((h,j)=>`<tr class="${h===sel?"sel":""}"><td class="num"><b>${j+1}</b></td>${h.lanes.map((id,l)=>`<td class="num small">${id?`#${esc(S.racers[id]?.carNumber??"?")}`:"—"}${h.status==="done"&&id?`<br><span class="muted">${fmt(h.times[l]>0?h.times[l]:DNF)}</span>`:""}</td>`).join("")}
+   <td><button class="btn" data-act="heat-go" data-v="${h.id}">${h.status==="done"?"Edit":"Open"}</button></td></tr>`).join("")}</tbody></table></div>
+   <div class="row"><button class="btn danger" data-act="reset" data-v="${race}">${anyTimes?"Reset race and clear times":"Reschedule heats"}</button>
+   <span class="muted small">Use this if a racer was added or removed after scheduling.</span></div></section>`;
+  return `<div class="split">${entry}${table}</div>${list}`;
+}
+function vPack(){
+  const {q,waiting}=qualifiers();
+  const head=`<section class="card stack"><h2>Pack race qualifiers</h2>
+   <p class="muted" style="margin:0">The fastest car from each Scout den. Ties for first all qualify. Others don't race in the Pack race.</p>
+   <div class="den-counts">${SCOUT.map(k=>{const qs=q.filter(x=>x.den===k);return `<span class="chip ${qs.length?"done":""}">${esc(DEN[k].n)}: ${qs.length?qs.map(x=>"#"+esc(S.racers[x.id]?.carNumber)).join(", "):waiting.includes(k)?"racing":"no racers"}</span>`}).join("")}</div>
+   ${waiting.length?`<div class="banner small">Waiting on: ${waiting.map(k=>esc(DEN[k].n)).join(", ")}. Schedule the Pack race after those den races finish.</div>`:""}</section>`;
+  const hs=heatsOf("pack");
+  if(!hs.length&&waiting.length)return head;
+  if(hs.length){const inPack=new Set(hs.flatMap(h=>h.lanes).filter(Boolean));const mismatch=q.some(x=>!inPack.has(x.id))||[...inPack].some(id=>!q.find(x=>x.id===id));
+    return head+(mismatch?`<div class="banner warn">The den results changed after the Pack race was scheduled. Reset the Pack race below to use the current qualifiers.</div>`:"")+vRace("pack",[])}
+  return head+vRace("pack",q.map(x=>x.id));
+}
+function vVoting(){
+  const s=settings();
+  const cats=s.categories.map(c=>{
+    const cols=GROUPS.map(g=>{const t=tally(S.ballots,c.id,g.k);return `<div class="stack" style="min-width:0"><h3>${esc(g.n)}</h3>
+      ${t.length?t.slice(0,5).map(r=>{const x=S.racers[r.id];return `<div class="award-line"><span class="num"><b>${r.rank}</b></span>${x?photo(x,"thumb"):`<span class="ph thumb"></span>`}<span><span class="carno">#${esc(x?.carNumber??"?")}</span> <span class="small">${esc(x?.name??"")}</span><br><span class="muted small num">${r.n} vote${r.n===1?"":"s"}</span></span></div>`}).join(""):`<p class="muted small" style="margin:0">No votes yet.</p>`}</div>`}).join("");
+    return `<section class="card stack"><div class="row between"><h2>${esc(c.name)}</h2><button class="btn danger" data-act="cat-del" data-v="${esc(c.id)}">Remove category</button></div><div class="award-grid">${cols}</div></section>`}).join("");
+  return `<section class="card stack"><div class="row between"><div><h2>Voting is ${s.votingOpen?"open":"closed"}</h2><span class="muted small num">${S.ballots.length} votes cast</span></div>
+   <button class="btn ${s.votingOpen?"":"gold"}" data-act="vote-toggle">${s.votingOpen?"Close voting":"Open voting"}</button></div>
+   <p class="muted small" style="margin:0">Voters pick a category, then a group: Lions & Tigers, Wolves & Bears, Webelos & Arrow of Light, or Others. Each group gets its own winner. Counts show here only, never on the kiosk.</p>
+   <div class="row"><input id="newCat" type="text" placeholder="New category, e.g. Most Creative" style="max-width:360px" data-newcat="1" value="${esc(ui.newCat||"")}"><button class="btn" data-act="cat-add">Add category</button></div></section>`+cats+
+   `<div><button class="btn danger" data-act="votes-clear">Clear all votes</button></div>`;
+}
+function vAwards(){
+  const dens=DENS.map(d=>{const hs=heatsOf(d.k);if(!hs.length)return "";const rows=standings(hs).filter(r=>r.rank!=null&&r.rank<=3);const fin=raceDone(d.k);
+    return `<section class="card stack"><div class="row between"><h3>${esc(d.n)}</h3>${fin?`<span class="chip done">Final</span>`:`<span class="chip live">Provisional</span>`}</div>
+    ${rows.map(r=>{const x=S.racers[r.id];return `<div class="award-line"><span class="num"><b>${["1st","2nd","3rd"][r.rank-1]}</b></span>${x?photo(x,"thumb"):""}<span><span class="carno">#${esc(x?.carNumber)}</span> ${esc(x?.name)}<br>${d.k!=="others"?`<span class="pin">Pin</span>${r.rank===1?` <span class="pin trophy">Pack race</span>`:""}`:""} <span class="muted small num">${fmt(r.avg)}s</span></span></div>`}).join("")}</section>`}).join("");
+  const ph=heatsOf("pack");const pr=standings(ph).filter(r=>r.rank!=null&&r.rank<=3);
+  const pack=`<section class="card stack"><div class="row between"><h2>Pack race trophies</h2>${ph.length?(raceDone("pack")?`<span class="chip done">Final</span>`:`<span class="chip live">Provisional</span>`):`<span class="chip">Not run yet</span>`}</div>
+   ${pr.map(r=>{const x=S.racers[r.id];return `<div class="award-line"><span class="pin trophy">${["1st","2nd","3rd"][r.rank-1]}</span>${x?photo(x,"thumb"):""}<span><span class="carno">#${esc(x?.carNumber)}</span> ${esc(x?.name)} · ${esc(DEN[x?.den]?.n||"")}<br><span class="muted small num">${fmt(r.avg)}s average</span></span></div>`}).join("")||`<p class="muted small" style="margin:0">Results appear here as the Pack race runs.</p>`}</section>`;
+  const votes=settings().categories.map(c=>`<section class="card stack"><h3>${esc(c.name)}</h3>${GROUPS.map(g=>{const w=tally(S.ballots,c.id,g.k).filter(r=>r.rank===1);
+    return `<div class="award-line"><span class="small"><b>${esc(g.n)}</b></span>${w[0]&&S.racers[w[0].id]?photo(S.racers[w[0].id],"thumb"):`<span></span>`}<span>${w.length?w.map(r=>`<span class="carno">#${esc(S.racers[r.id]?.carNumber)}</span> ${esc(S.racers[r.id]?.name)}`).join(" & ")+(w.length>1?` <span class="chip">tie</span>`:""):`<span class="muted small">No votes</span>`}</span></div>`}).join("")}</section>`).join("");
+  return pack+`<h2>Den pins</h2><div class="award-grid">${dens||`<p class="muted">No den races scheduled yet.</p>`}</div><h2>Voting awards</h2><div class="award-grid">${votes}</div>`;
+}
+function vSetup(){
+  const s=settings();
+  return `<section class="card stack"><h2>Event</h2><div class="form-grid">
+   <label class="f">Event name<input id="setName" type="text" data-set="eventName" value="${esc(s.eventName)}"></label>
+   <label class="f">Lanes on the track<select id="setLanes" data-set="lanes">${[2,3,4,5,6,8].map(n=>`<option ${n===s.lanes?"selected":""}>${n}</option>`).join("")}</select></label></div>
+   <p class="muted small" style="margin:0">Changing lanes affects races you schedule afterward.</p></section>
+   <section class="card stack"><h2>Staff PIN</h2><p class="muted small" style="margin:0">Needed to open Register racers or Race control, and to leave the voting kiosk.</p><div><button class="btn" data-act="pin-change">Change PIN</button></div></section>
+   <section class="card stack"><h2>Track timer</h2><p class="muted small" style="margin:0">For now, times can be typed in or pasted from the timer software. Direct timer hookup gets set up once the timer model is known.</p></section>`;
+}
+
+/* --- kiosk --- */
+function vKiosk(){
+  const s=settings(),k=ui.k;let title="Vote for your favorite car",body="";
+  if(!S.settings&&S.status!=="nodb")body=`<p class="k-big" style="text-align:center">Loading…</p>`;
+  else if(!s.votingOpen)body=`<div class="k-confirm"><p class="k-big">Voting opens soon</p><p class="muted">Check back after the races start.</p></div>`;
+  else if(k.step==="thanks")body=`<div class="k-confirm"><p class="k-big">Thanks for voting!</p><p class="muted">Next voter, you're up.</p></div>`;
+  else if(k.step==="cat"&&s.categories.length!==1)body=`<h2 style="text-align:center;margin-bottom:16px">Pick an award</h2><div class="k-choices">${s.categories.map(c=>`<button class="k-choice" data-act="k-cat" data-v="${esc(c.id)}">${esc(c.name)}</button>`).join("")}</div>`;
+  else if(k.step==="cat"||k.step==="group"){const cat=k.cat||s.categories[0]?.id;const c=s.categories.find(x=>x.id===cat);title=c?.name||title;
+    body=`<h2 style="text-align:center;margin-bottom:16px">Which group are you voting in?</h2><div class="k-choices">${GROUPS.map(g=>`<button class="k-choice" data-act="k-group" data-v="${g.k}" data-cat="${esc(cat)}">${esc(g.n)}</button>`).join("")}</div>`}
+  else if(k.step==="car"){const g=GROUPS.find(x=>x.k===k.group);const c=s.categories.find(x=>x.id===k.cat);title=c?.name||title;
+    const cars=racerList().filter(r=>g.dens.includes(r.den));
+    body=`<h2 style="text-align:center;margin-bottom:16px">${esc(g.n)}: tap your favorite</h2>${cars.length?`<div class="k-cars">${cars.map(r=>`<button class="k-car" data-act="k-car" data-v="${esc(r.id)}">${photo(r)}<span class="carno">#${esc(r.carNumber)}</span></button>`).join("")}</div>`:`<p class="muted" style="text-align:center">No cars in this group.</p>`}`}
+  else if(k.step==="confirm"){const r=S.racers[k.car];const c=s.categories.find(x=>x.id===k.cat);title=c?.name||title;
+    body=`<div class="k-confirm">${photo(r)}<p class="k-big">Car #${esc(r?.carNumber)}</p><div class="row" style="justify-content:center"><button class="btn" style="min-width:160px;min-height:60px;font-size:1.2rem" data-act="k-back">Go back</button><button class="btn gold" style="min-width:200px;min-height:60px;font-size:1.2rem" data-act="k-cast">Cast my vote</button></div></div>`}
+  const back=s.votingOpen&&k.step!=="thanks"&&(k.step!=="cat"||false)?`<button class="btn" data-act="k-restart">Start over</button>`:"<span></span>";
+  return `<div class="kiosk"><header class="k-head"><h1>${esc(title)}</h1><div class="md">${esc(s.eventName)}</div></header><main class="k-body">${body}</main>
+  <footer class="k-foot">${back}<button class="k-staff" data-act="k-staff">Staff</button></footer></div>`;
+}
+
+/* ===== actions ===== */
+const KIOSK_ACTS=new Set(["k-cat","k-group","k-car","k-back","k-cast","k-restart","k-staff","pin-digit","pin-del","pin-ok","pin-cancel"]);
+const OPEN_ACTS=new Set(["go","pin-digit","pin-del","pin-ok","pin-cancel","cf-yes","cf-no"]);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const act=b.dataset.act,v=b.dataset.v;
+  if(mode==="kiosk"&&!KIOSK_ACTS.has(act))return;          // the kiosk can only vote
+  if(mode!=="kiosk"&&!OPEN_ACTS.has(act)&&act!=="home"&&!unlocked)return;
+  handle(act,v,b)});
+document.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.heat){const id=t.dataset.heat,h=S.heats[id];if(!ui.times[id])ui.times[id]=(h.times||[]).map(x=>x==null?"":x<0?"DNF":x.toFixed(3));ui.times[id][+t.dataset.lane]=t.value}
+  else if(t.dataset.reg&&ui.reg){ui.reg[t.dataset.reg]=t.value;if(t.tagName==="SELECT")render()}
+  else if(t.dataset.timer)ui.timerText=t.value;
+  else if(t.dataset.newcat)ui.newCat=t.value});
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.id==="regPhoto"&&t.files?.[0])uploadPhoto(t.files[0]);
+  else if(t.dataset.set&&unlocked&&mode==="control"){const key=t.dataset.set;saveSettings({[key]:key==="lanes"?+t.value:t.value.trim()||DEFAULTS[key]})}});
+document.addEventListener("keydown",e=>{
+  if(ui.pin){if(/^\d$/.test(e.key)){handle("pin-digit",e.key);e.preventDefault()}else if(e.key==="Backspace"){handle("pin-del");e.preventDefault()}else if(e.key==="Enter"){handle("pin-ok");e.preventDefault()}else if(e.key==="Escape")handle("pin-cancel");return}
+  if(e.key==="Enter"&&e.target.dataset?.heat&&mode==="control"){handle("heat-save",e.target.dataset.heat)}});
+
+function setMode(m){mode=m;lsSet("mode",m);if(m==="kiosk")ui.k={step:"cat"};render();window.scrollTo(0,0)}
+function askPin(purpose,then){
+  const s=settings();
+  if(!S.settings&&S.status!=="nodb"){toast("Still loading. Try again in a moment.");return}
+  if(!s.pinHash)ui.pin={purpose:"create",stage:"new",title:"Create a staff PIN",hint:"4 to 8 digits. You'll need it to open staff screens and to unlock the voting kiosk.",value:"",then};
+  else ui.pin={purpose,title:purpose==="exit"?"Staff PIN to leave voting":"Enter staff PIN",value:"",then};
+  renderLayer();
+}
+async function hashPin(p){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("pwd-derby:"+p));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+
+async function handle(act,v,el){
+  switch(act){
+  case"go":if(v==="kiosk"){setMode("kiosk");return}
+    if(unlocked){setMode(v);return}askPin("enter",()=>setMode(v));return;
+  case"home":if(mode==="kiosk")return;setMode("home");return;
+  case"pin-digit":if(ui.pin&&ui.pin.value.length<8){ui.pin.value+=v;ui.pin.error="";renderLayer()}return;
+  case"pin-del":if(ui.pin){ui.pin.value=ui.pin.value.slice(0,-1);renderLayer()}return;
+  case"pin-cancel":ui.pin=null;renderLayer();return;
+  case"pin-ok":{const p=ui.pin;if(!p)return;
+    if(p.purpose==="create"||p.purpose==="change"){
+      if(p.stage!=="confirm"){if(p.value.length<4){p.error="Use at least 4 digits.";renderLayer();return}p.first=p.value;p.value="";p.stage="confirm";p.title="Type it again";renderLayer();return}
+      if(p.value!==p.first){Object.assign(p,{stage:"new",value:"",first:"",title:"Create a staff PIN",error:"Those didn't match. Start again."});renderLayer();return}
+      const ok=await saveSettings({pinHash:await hashPin(p.value)});if(!ok)return;unlocked=true;ui.pin=null;renderLayer();toast("Staff PIN saved");p.then&&p.then();return}
+    if(await hashPin(p.value)===settings().pinHash){unlocked=true;ui.pin=null;renderLayer();p.then&&p.then()}
+    else{p.value="";p.error="That PIN isn't right.";renderLayer()}return}
+  case"cf-no":ui.confirm=null;renderLayer();return;
+  case"cf-yes":{const c=ui.confirm;ui.confirm=null;renderLayer();c&&c.run();return}
+  /* kiosk */
+  case"k-staff":askPin("exit",()=>setMode("home"));return;
+  case"k-cat":ui.k={step:"group",cat:v};render();return;
+  case"k-group":ui.k={step:"car",cat:el.dataset.cat,group:v};render();window.scrollTo(0,0);return;
+  case"k-car":ui.k={...ui.k,step:"confirm",car:v};render();window.scrollTo(0,0);return;
+  case"k-back":ui.k={...ui.k,step:"car"};render();return;
+  case"k-restart":ui.k={step:"cat"};render();return;
+  case"k-cast":{const k=ui.k;if(!db||!settings().votingOpen)return;
+    try{await db.collection("ballots").add({category:k.cat,group:k.group,racerId:k.car,at:Date.now()});ui.k={step:"thanks"};render();
+      setTimeout(()=>{if(ui.k.step==="thanks"){ui.k={step:"cat"};render()}},2500)}
+    catch(e){toast("That vote didn't save. Please try again.")}return}
+  /* register */
+  case"reg-new":ui.reg={name:"",den:ui.reg?.den||"lions",carNumber:nextNumber(),photoId:""};render();return;
+  case"reg-edit":{const r=S.racers[v];if(r){ui.reg={...r};render();window.scrollTo(0,0)}return}
+  case"reg-cancel":ui.reg=null;render();return;
+  case"reg-save":return saveRacer();
+  case"reg-del":{const r=ui.reg;ui.confirm={title:"Remove racer?",msg:`Remove #${r.carNumber} ${r.name}? Any scheduled heats will still show the empty spot until you reschedule.`,yes:"Remove",danger:true,
+    run:async()=>{try{await db.doc("racers/"+r.id).delete();ui.reg=null;render();toast("Racer removed")}catch{toast("Couldn't remove the racer. Try again.")}}};renderLayer();return}
+  /* control */
+  case"tab":ui.tab=v;render();return;
+  case"race":ui.race=v;render();return;
+  case"heat-go":if(!v)return;{const h=S.heats[v];if(h){ui.heatSel[h.race]=v;ui.timerText="";render()}}return;
+  case"sched":return scheduleRace(v);
+  case"reset":{const anyTimes=heatsOf(v).some(h=>h.status==="done");ui.confirm={title:anyTimes?"Reset this race?":"Reschedule heats?",msg:anyTimes?`This deletes every heat and time for the ${raceName(v)}. You can then schedule it again.`:`This removes the current heat schedule for the ${raceName(v)} so you can schedule it again with the current racers.`,
+    yes:anyTimes?"Reset race":"Reschedule",danger:anyTimes,run:()=>resetRace(v)};renderLayer();return}
+  case"heat-save":return saveHeat(v);
+  case"timer-fill":{const h=S.heats[v];const t=parseTimer(ui.timerText,h.lanes.length);if(!t){toast("No times found in that text.");return}
+    ui.times[v]=h.lanes.map((id,l)=>id&&t[l]!=null?t[l].toFixed(3):(ui.times[v]?.[l]??""));render();toast("Times filled in. Check them, then Save heat.");return}
+  case"timer-connect":return connectSerial();
+  case"vote-toggle":saveSettings({votingOpen:!settings().votingOpen});return;
+  case"cat-add":{const n=(ui.newCat||"").trim();if(!n)return;const id=n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36);
+    if(await saveSettings({categories:[...settings().categories,{id,name:n}]})){ui.newCat="";render()}return}
+  case"cat-del":{const c=settings().categories.find(x=>x.id===v);ui.confirm={title:"Remove category?",msg:`Remove "${c?.name}" from voting? Votes already cast stay in the database but won't show.`,yes:"Remove",danger:true,
+    run:()=>saveSettings({categories:settings().categories.filter(x=>x.id!==v)})};renderLayer();return}
+  case"votes-clear":ui.confirm={title:"Clear all votes?",msg:`This deletes all ${S.ballots.length} votes in every category. Use it after a practice run.`,yes:"Delete votes",danger:true,
+    run:async()=>{for(const b of S.ballots){try{await db.doc("ballots/"+b.id).delete()}catch{}}toast("Votes cleared")}};renderLayer();return;
+  case"pin-change":ui.pin={purpose:"change",stage:"new",title:"New staff PIN",hint:"4 to 8 digits.",value:""};renderLayer();return;
+  }
+}
+
+/* ===== writes ===== */
+async function saveSettings(patch){
+  if(!db){toast("The race database isn't connected.");return false}
+  const next={...DEFAULTS,...(S.settings||{}),...patch};
+  try{await db.doc("config/settings").set(next);return true}catch(e){toast("Couldn't save settings. Only the page owner or an editor can change them.");return false}
+}
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const sc=Math.min(1,1000/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");
+    c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(r,"image/jpeg",.82))}finally{URL.revokeObjectURL(url)}
+}
+async function uploadPhoto(file){
+  if(!assets||!ui.reg)return;ui.reg.busy=true;render();
+  try{const blob=await shrink(file);const res=await assets.upload(blob,{type:"image/jpeg"});if(ui.reg){ui.reg.photoId=res.id}}
+  catch(e){toast(e?.code==="too_large"?"That photo is too big.":"The photo didn't upload. Try again.")}
+  finally{if(ui.reg)ui.reg.busy=false;render()}
+}
+async function saveRacer(){
+  const d=ui.reg;if(!d||!db)return;
+  const name=(d.name||"").trim(),num=String(d.carNumber||"").trim();
+  if(!name){d.error="Enter the racer's name.";render();return}
+  if(!num){d.error="Enter a car number.";render();return}
+  const dup=racerList().find(r=>String(r.carNumber)===num&&r.id!==d.id);
+  if(dup){d.error=`Car #${num} already belongs to ${dup.name}.`;render();return}
+  const ref=d.id?db.doc("racers/"+d.id):db.collection("racers").doc();
+  try{await ref.set({name,den:d.den,carNumber:num,photoId:d.photoId||"",updatedAt:Date.now()});const den=d.den;ui.reg=null;toast(`Saved #${num} ${name}`);ui.reg=null;render()}
+  catch(e){d.error="Couldn't save. Only the page owner or an editor can register racers.";render()}
+}
+async function scheduleRace(race){
+  if(heatsOf(race).length)return;
+  const ids=race==="pack"?qualifiers().q.map(x=>x.id):denRacers(race).map(r=>r.id);
+  const plan=schedule(ids,settings().lanes);
+  try{for(let i=0;i<plan.length;i++){await db.doc(`heats/${race}_${String(i+1).padStart(3,"0")}`).set({race,idx:i,lanes:plan[i],times:plan[i].map(()=>null),status:"pending"})}
+    toast(`${plan.length} heats scheduled`)}catch(e){toast("Scheduling stopped partway. Reset the race and try again.")}
+}
+async function resetRace(race){
+  try{for(const h of heatsOf(race))await db.doc("heats/"+h.id).delete();delete ui.heatSel[race];toast(`${raceName(race)} cleared`)}catch{toast("Couldn't clear every heat. Try again.")}
+}
+async function saveHeat(id){
+  const h=S.heats[id];if(!h)return;
+  const draft=ui.times[id]||(h.times||[]).map(t=>t==null?"":t<0?"DNF":t.toFixed(3));
+  const times=[];
+  for(let l=0;l<h.lanes.length;l++){if(!h.lanes[l]){times.push(null);continue}
+    const raw=String(draft[l]??"").trim().toUpperCase();
+    if(raw==="DNF"||raw==="X"){times.push(-1);continue}
+    const n=parseFloat(raw);if(!raw||!isFinite(n)||n<=0||n>60){toast(`Lane ${l+1} needs a time or DNF.`);return}
+    times.push(Math.round(n*1000)/1000)}
+  try{const {id:_omit,...body}=h;await db.doc("heats/"+id).set({...body,times,status:"done",savedAt:Date.now()});delete ui.times[id];ui.timerText="";
+    const hs=heatsOf(h.race);const nxt=hs.find(x=>x.status!=="done"&&x.id!==id);ui.heatSel[h.race]=nxt?nxt.id:id;render();toast("Heat saved")}
+  catch{toast("Couldn't save the heat. Try again.")}
+}
+/* timer over USB (works only where the browser frame allows Web Serial) */
+async function connectSerial(){
+  if(!("serial" in navigator)){ui.serialLog="This browser can't talk to USB timers. Paste or type times instead.";render();return}
+  let port;try{port=await navigator.serial.requestPort();await port.open({baudRate:9600})}
+  catch(e){ui.serialLog="The timer connection was blocked here. Paste or type times for now.";render();return}
+  ui.serialLog="Timer connected. Waiting for a heat…";render();
+  const reader=port.readable.pipeThrough(new TextDecoderStream()).getReader();let buf="";
+  try{for(;;){const {value,done}=await reader.read();if(done)break;buf+=value;let i;
+    while((i=buf.search(/[\r\n]/))>=0){const line=buf.slice(0,i);buf=buf.slice(i+1);if(!line.trim())continue;
+      const race=ui.race,hs=heatsOf(mode==="control"&&ui.tab==="pack"?"pack":race);
+      const sel=S.heats[ui.heatSel[ui.tab==="pack"?"pack":race]]||hs.find(h=>h.status!=="done");
+      const t=sel&&parseTimer(line,sel.lanes.length);
+      if(t){ui.times[sel.id]=sel.lanes.map((id,l)=>id&&t[l]!=null?t[l].toFixed(3):"");ui.serialLog="Times received. Check them, then Save heat.";render()}}}}
+  catch{ui.serialLog="Timer disconnected.";render()}
+}
+
+/* ===== boot ===== */
+function err(e){if(e?.code==="revoked")S.status="nodb";render()}
+function got(name){S.got.add(name);if(S.got.size>=4&&S.status!=="nodb"){S.status="ok";clearTimeout(boot.t)}render()}
+async function boot(){
+  render();
+  let tries=0;while(!window.claude?.use&&tries<30){await new Promise(r=>setTimeout(r,100));tries++}
+  if(!window.claude?.use){S.status="nodb";render();return}
+  boot.t=setTimeout(()=>{if(S.status==="connecting"){S.status="slow";render()}},10000);
+  db=await window.claude.use("db");
+  if(!db){S.status="nodb";clearTimeout(boot.t);render();return}
+  window.claude.use("assets").then(a=>{assets=a;render()}).catch(()=>{});
+  db.collection("racers").onSnapshot(s=>{S.racers=Object.fromEntries(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));got("racers")},err);
+  db.collection("heats").onSnapshot(s=>{S.heats=Object.fromEntries(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));got("heats")},err);
+  db.collection("ballots").onSnapshot(s=>{S.ballots=s.docs.map(d=>({...d.data(),id:d.id}));got("ballots")},err);
+  db.doc("config/settings").onSnapshot(s=>{S.settings=s.exists?s.data():null;got("settings")},err);
+}
+boot();
+</script>
+
+</body></html>
