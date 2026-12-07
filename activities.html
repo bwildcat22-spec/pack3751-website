@@ -39,7 +39,26 @@
 .su-thanks p { color: var(--ink-soft); font-size: 15px; max-width: 560px; }
 .su-links { margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
 .su-links a { color: var(--orange-deep); font-weight: 600; }
+.su-event { border: 1.5px solid var(--line); border-radius: var(--radius-md); background: var(--cream); margin-bottom: 12px; overflow: hidden; }
+.su-event.on { border-color: var(--green); }
+.su-event.done { opacity: .6; }
+label.su-event-head { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; cursor: pointer; font-family: var(--font-body); font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.su-event-head input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; }
+.su-event-head strong { display: block; font-family: var(--font-display); font-size: 18px; color: var(--navy); line-height: 1.2; }
+.su-event-head em { display: block; font-style: normal; font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
+.su-cost { display: block; font-family: var(--font-label); font-size: 11.5px; letter-spacing: .04em; color: var(--ink-soft); margin-top: 4px; }
+.su-panel { padding: 14px 16px 18px 46px; border-top: 1px dashed var(--line); }
+.su-panel .su-field { margin-bottom: 12px; max-width: 220px; }
+.su-who { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 14px; }
+label.su-check { display: flex; gap: 10px; align-items: center; font-family: var(--font-body); font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ink); cursor: pointer; }
+.su-check input { width: 17px; height: 17px; accent-color: var(--green); }
+.su-welcome { background: #F4EBD2; border-radius: var(--radius-sm); padding: 10px 14px; font-size: 14px; color: var(--ink); margin: 0 0 18px; }
+.su-welcome button { background: none; border: 0; padding: 0; margin-left: 6px; color: var(--orange-deep); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+.su-check-line { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 14px; color: var(--ink-soft); cursor: pointer; font-family: var(--font-body); letter-spacing: 0; text-transform: none; }
+.su-check-line input { margin-top: 3px; accent-color: var(--green); }
+.su-form [hidden], .su-thanks [hidden], .su-thanks[hidden], .su-welcome[hidden] { display: none !important; }
 @media (max-width: 640px) {
+  .su-panel { padding-left: 16px; }
   .signup-frame { padding: 20px; }
   .su-grid { grid-template-columns: 1fr; }
   .su-scout { grid-template-columns: 1fr; }
@@ -185,8 +204,11 @@
           <ul class="meta-list">
             <li><strong>When:</strong> March 5 (6:30 PM) overnight to March 6 (8:00 AM), 2027</li>
             <li><strong>Where:</strong> Base Camp, 6202 Bloomington Rd, Fort Snelling, MN 55111</li>
-            <li>More information to come.</li>
-            <li><a href="#lockin-signup">Sign up for the Lock-In &darr;</a></li>
+            <li><strong>Cost:</strong> To be announced <span class="tbd-tag">TBD</span></li>
+            <li><strong>Schedule:</strong> Safety intro at 6:30 PM, then climbing and archery until 10:00 PM with a pizza and lemonade break around 8:30 PM. After that, the Pack can run its own games or a movie. Check-out is 8:00 AM, after we clean up the areas we used.</li>
+            <li><strong>Bring:</strong> A sleeping bag, pillow, toiletries, closed-toed shoes, comfortable clothes for moving around, and a reusable water bottle.</li>
+            <li><strong>Required at check-in:</strong> A Base Camp waiver for every participant, signed by a parent or guardian. Typed signatures and verbal consent are not accepted.</li>
+            <li><a href="#signup" data-signup="lockin">Sign up for the Lock-In &darr;</a></li>
           </ul>
         </div>
 
@@ -207,7 +229,8 @@
             <li><strong>Meals:</strong> To be announced <span class="tbd-tag">TBD</span></li>
             <li><strong>Contact:</strong> Ryan Bradley &mdash; <a href="mailto:family_accounts@icloud.com">family_accounts@icloud.com</a></li>
             <li>No pets or alcohol permitted.</li>
-            <li>Sign-up form and more information coming soon.</li>
+            <li>More information coming soon.</li>
+            <li><a href="#signup" data-signup="familycamp">Sign up for Family Camp &darr;</a></li>
           </ul>
         </div>
 
@@ -227,6 +250,7 @@
             <li><strong>When:</strong> August 6&ndash;8, 2027</li>
             <li><strong>Where:</strong> Phillippo Scout Camp, Cannon Falls, MN</li>
             <li>More information coming soon.</li>
+            <li><a href="#signup" data-signup="summercamp">Sign up for Summer Camp &darr;</a></li>
           </ul>
         </div>
 
@@ -249,12 +273,12 @@
     </div>
   </section>
 
-  <section class="section" id="lockin-signup" data-endpoint="https://script.google.com/macros/s/AKfycbzJhU6ITVhA9zKbt_h7Ojl6ehRyV4Z-kwOgk-yJUjnOuSxF2YCkN6Ory322njTcQg-i8A/exec" data-end="2027-03-06" style="padding-top:0;">
+  <section class="section" id="signup" data-endpoint="https://script.google.com/macros/s/AKfycbzJhU6ITVhA9zKbt_h7Ojl6ehRyV4Z-kwOgk-yJUjnOuSxF2YCkN6Ory322njTcQg-i8A/exec" style="padding-top:0;">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Sign-Up</span>
-        <h2>Base Camp Lock-In Sign-Up</h2>
-        <p>March 5&ndash;6, 2027 &middot; Base Camp, Fort Snelling. One sign-up per family, and please list every Scout who is coming. Sign-up responses go only to our Pack leaders and are never shown on this site.</p>
+        <h2>Event Sign-Up</h2>
+        <p>Fill in your family once, then choose one event or all of them. You can come back any time to sign up for another. Responses go only to our Pack leaders and are never shown on this site.</p>
       </div>
       <div class="signup-frame">
         <div class="signup-soon" hidden>
@@ -264,8 +288,8 @@
         </div>
 
         <form class="su-form" id="su-form" hidden novalidate>
-          <input type="hidden" name="event" value="lock-in-2027">
           <div class="su-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="su-welcome" id="su-welcome" hidden>Welcome back &mdash; we filled in your family info from this device.<button type="button" id="su-forget">Clear it</button></p>
 
           <fieldset>
             <legend>1 &middot; Your family</legend>
@@ -273,35 +297,66 @@
               <div class="su-field full"><label for="su-parent">Parent / guardian name <span class="req">*</span></label><input type="text" id="su-parent" name="parent_name" maxlength="80" autocomplete="name" required></div>
               <div class="su-field"><label for="su-phone">Phone <span class="req">*</span></label><input type="tel" id="su-phone" name="phone" maxlength="40" autocomplete="tel" required></div>
               <div class="su-field"><label for="su-email">Email <span class="req">*</span></label><input type="email" id="su-email" name="email" maxlength="120" autocomplete="email" required></div>
+              <div class="su-field full"><label for="su-emergency">Emergency contact (name and phone) <span class="req">*</span></label><input type="text" id="su-emergency" name="emergency" maxlength="120" required></div>
             </div>
           </fieldset>
 
           <fieldset>
-            <legend>2 &middot; Scouts attending</legend>
+            <legend>2 &middot; Your Scouts</legend>
             <div id="su-scouts"></div>
             <button type="button" class="su-add" id="su-add">+ Add another Scout</button>
           </fieldset>
 
           <fieldset>
-            <legend>3 &middot; Overnight plans</legend>
-            <div class="su-field" style="margin-bottom:14px;max-width:200px;"><label for="su-adults">Adults attending with the Scout(s)</label><input type="number" id="su-adults" name="adults" min="0" max="10" value="1"></div>
-            <div class="su-label" style="margin-bottom:8px;">Overnight stay <span class="req">*</span></div>
-            <div class="su-radio" role="radiogroup">
-              <label><input type="radio" name="overnight" value="overnight"> <span>Staying overnight</span></label>
-              <label><input type="radio" name="overnight" value="leaving"> <span>Leaving after the evening activities</span></label>
+            <legend>3 &middot; Choose your events</legend>
+            <p class="su-hint" style="margin:0 0 12px;">Pick as many as you like. Each one opens a few quick questions.</p>
+
+            <div class="su-event" data-event="lockin" data-end="2027-03-06" data-cost="">
+              <label class="su-event-head"><input type="checkbox" name="ev_lockin"><span><strong>Base Camp Lock-In</strong><em>March 5&ndash;6, 2027 &middot; Base Camp, Fort Snelling</em><span class="su-cost"></span></span></label>
+              <div class="su-panel" hidden>
+                <div class="su-label">Who is going? <span class="req">*</span></div>
+                <div class="su-who"></div>
+                <div class="su-field"><label>Adults coming along</label><input type="number" name="adults" min="0" max="10" value="1"></div>
+                <div class="su-label" style="margin-bottom:8px;">Overnight stay <span class="req">*</span></div>
+                <div class="su-radio" role="radiogroup">
+                  <label><input type="radio" name="lockin_overnight" value="overnight"> <span>Staying overnight</span></label>
+                  <label><input type="radio" name="lockin_overnight" value="leaving"> <span>Leaving after the evening activities</span></label>
+                </div>
+                <div class="su-field" data-pickup style="margin-top:14px;max-width:none;" hidden><label>Who will pick up, and about when?</label><input type="text" name="pickup" maxlength="160"></div>
+              </div>
             </div>
-            <div class="su-field" id="su-pickup-wrap" style="margin-top:14px;" hidden><label for="su-pickup">Who will pick up, and about when?</label><input type="text" id="su-pickup" name="pickup" maxlength="160"></div>
+
+            <div class="su-event" data-event="familycamp" data-end="2027-06-06" data-cost="">
+              <label class="su-event-head"><input type="checkbox" name="ev_familycamp"><span><strong>Family Camp</strong><em>June 4&ndash;6, 2027 &middot; Location to be announced</em><span class="su-cost"></span></span></label>
+              <div class="su-panel" hidden>
+                <p class="su-hint" style="margin:0 0 12px;">Location, cost and meals are still being finalized. Signing up lets us know your family is interested, and we'll send details by email.</p>
+                <div class="su-label">Who is going? <span class="req">*</span></div>
+                <div class="su-who"></div>
+                <div class="su-field"><label>Adults attending</label><input type="number" name="adults" min="0" max="10" value="1"></div>
+                <div class="su-field"><label>Siblings attending (not in the Pack)</label><input type="number" name="siblings" min="0" max="10" value="0"></div>
+              </div>
+            </div>
+
+            <div class="su-event" data-event="summercamp" data-end="2027-08-08" data-cost="">
+              <label class="su-event-head"><input type="checkbox" name="ev_summercamp"><span><strong>Cub Scout Summer Camp</strong><em>August 6&ndash;8, 2027 &middot; Phillippo Scout Camp, Cannon Falls</em><span class="su-cost"></span></span></label>
+              <div class="su-panel" hidden>
+                <div class="su-label">Who is going? <span class="req">*</span></div>
+                <div class="su-who"></div>
+                <div class="su-field"><label>Adults attending</label><input type="number" name="adults" min="0" max="10" value="1"></div>
+              </div>
+            </div>
           </fieldset>
 
           <fieldset>
-            <legend>4 &middot; Safety</legend>
+            <legend>4 &middot; Safety and notes</legend>
             <div class="su-grid">
-              <div class="su-field full"><label for="su-emergency">Emergency contact (name and phone) <span class="req">*</span></label><input type="text" id="su-emergency" name="emergency" maxlength="120" required></div>
-              <div class="su-field full"><label for="su-health">Allergies or medical needs (optional)</label><textarea id="su-health" name="health" maxlength="600"></textarea><p class="su-hint">Shared with Pack leaders only.</p></div>
+              <div class="su-field full"><label for="su-health">Allergies or medical needs (optional)</label><textarea id="su-health" name="health" maxlength="600"></textarea><p class="su-hint">Shared with Pack leaders only, and applies to every event you choose.</p></div>
               <div class="su-field full"><label for="su-notes">Anything else we should know (optional)</label><textarea id="su-notes" name="notes" maxlength="600"></textarea></div>
             </div>
+            <label class="su-check-line"><input type="checkbox" id="su-remember"> <span>Remember my family info on this device so I don't have to retype it next time (health notes are never saved).</span></label>
           </fieldset>
 
+          <p class="su-hint" style="margin:0 0 16px;">Payment: for now, pay the Pack by check or cash. An online payment link is coming.</p>
           <div class="su-actions">
             <button type="submit" class="btn btn-primary" id="su-submit">Sign up</button>
             <p class="su-error" id="su-error" role="alert" hidden></p>
@@ -311,7 +366,9 @@
         <div class="su-thanks" id="su-thanks" hidden tabindex="-1">
           <span class="pill pill-gold">You're signed up</span>
           <h3>Thanks &mdash; we've got your sign-up!</h3>
+          <p id="su-thanks-list"></p>
           <p>Pack leaders will follow up by email with details. Need to change something? Email <a href="mailto:cubscoutpack3751@gmail.com" style="color:var(--orange-deep);font-weight:600;">cubscoutpack3751@gmail.com</a>.</p>
+          <button type="button" class="btn btn-primary" id="su-another">Sign up for another event</button>
         </div>
       </div>
     </div>
@@ -349,78 +406,169 @@
 </footer>
 
 <script>
-// Lock-In sign-up: paste the Apps Script web app URL (ends in /exec) into data-endpoint on #lockin-signup.
+// Event sign-up: the Apps Script web app URL (ends in /exec) lives in data-endpoint on #signup.
+// Costs: put an amount in data-cost="" on an event (e.g. data-cost="$25 per person") and it appears on the form.
 (function () {
-  var sec = document.getElementById('lockin-signup');
+  var sec = document.getElementById('signup');
   if (!sec) return;
   var today = new Date(); today.setHours(0, 0, 0, 0);
-  var p = sec.getAttribute('data-end').split('-');
-  if (new Date(+p[0], +p[1] - 1, +p[2]) < today) {      // event is over: hide the sign-up
-    sec.hidden = true;
-    document.querySelectorAll('a[href="#lockin-signup"]').forEach(function (a) { a.parentNode.hidden = true; });
-    return;
-  }
+  function isPast(str) { var p = str.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]) < today; }
+
+  var live = {}, eventEls = [];
+  Array.prototype.forEach.call(sec.querySelectorAll('.su-event'), function (el) {
+    if (isPast(el.getAttribute('data-end'))) { el.remove(); return; }   // event is over
+    live[el.getAttribute('data-event')] = el; eventEls.push(el);
+    var cost = (el.getAttribute('data-cost') || '').trim();
+    el.querySelector('.su-cost').textContent = cost ? 'Cost: ' + cost : 'Cost: to be announced';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-signup]'), function (a) {
+    if (!live[a.getAttribute('data-signup')]) a.parentNode.hidden = true;
+  });
+  if (!eventEls.length) { sec.hidden = true; return; }
+
   var endpoint = (sec.getAttribute('data-endpoint') || '').trim();
   var form = document.getElementById('su-form');
   if (!endpoint) { sec.querySelector('.signup-soon').hidden = false; return; }
   form.hidden = false;
 
-  var DENS = ['Lion','Tiger','Wolf','Bear','Webelos','Arrow of Light'];
-  var list = document.getElementById('su-scouts'), MAX = 8;
+  var DENS = ['Lion', 'Tiger', 'Wolf', 'Bear', 'Webelos', 'Arrow of Light'];
+  var list = document.getElementById('su-scouts'), MAX = 8, uid = 0, sel = {}, done = {};
+  var KEY = 'pack3751-family';
+  function q(el, s) { return el.querySelector(s); }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  function addScout() {
-    if (list.children.length >= MAX) return;
-    var row = document.createElement('div');
-    row.className = 'su-scout';
-    row.innerHTML =
-      '<div class="su-field"><label>Scout name <span class="req">*</span></label><input type="text" class="su-sname" maxlength="60" autocomplete="off"></div>' +
-      '<div class="su-field"><label>Den <span class="req">*</span></label><select class="su-sden"><option value="">Choose&hellip;</option>' +
-      DENS.map(function (d) { return '<option>' + esc(d) + '</option>'; }).join('') + '</select></div>' +
-      '<button type="button" class="su-remove" aria-label="Remove this Scout">Remove</button>';
-    row.querySelector('.su-remove').addEventListener('click', function () { row.remove(); refresh(); });
-    list.appendChild(row);
-    refresh();
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function unstore() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  function scoutsNow() {
+    return Array.prototype.map.call(list.children, function (row, i) {
+      return { uid: row.getAttribute('data-uid'), name: q(row, '.su-sname').value.trim(), den: q(row, '.su-sden').value, n: i + 1 };
+    });
+  }
+  function renderWho() {
+    var sc = scoutsNow();
+    eventEls.forEach(function (el) {
+      var id = el.getAttribute('data-event'), box = q(el, '.su-who');
+      sel[id] = sel[id] || {};
+      box.innerHTML = '';
+      sc.forEach(function (s) {
+        if (sel[id][s.uid] === undefined) sel[id][s.uid] = true;
+        var lab = document.createElement('label'); lab.className = 'su-check';
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = sel[id][s.uid];
+        cb.addEventListener('change', function () { sel[id][s.uid] = cb.checked; });
+        var sp = document.createElement('span'); sp.textContent = s.name || ('Scout ' + s.n);
+        lab.appendChild(cb); lab.appendChild(sp); box.appendChild(lab);
+      });
+    });
   }
   function refresh() {
     var n = list.children.length;
     Array.prototype.forEach.call(list.querySelectorAll('.su-remove'), function (b) { b.hidden = n < 2; });
     document.getElementById('su-add').hidden = n >= MAX;
+    renderWho();
   }
-  document.getElementById('su-add').addEventListener('click', addScout);
-  addScout();
+  function addScout(name, den) {
+    if (list.children.length >= MAX) return;
+    var row = document.createElement('div');
+    row.className = 'su-scout'; row.setAttribute('data-uid', ++uid);
+    row.innerHTML =
+      '<div class="su-field"><label>Scout name <span class="req">*</span></label><input type="text" class="su-sname" maxlength="60" autocomplete="off"></div>' +
+      '<div class="su-field"><label>Den <span class="req">*</span></label><select class="su-sden"><option value="">Choose&hellip;</option>' +
+      DENS.map(function (d) { return '<option>' + esc(d) + '</option>'; }).join('') + '</select></div>' +
+      '<button type="button" class="su-remove" aria-label="Remove this Scout">Remove</button>';
+    if (name) q(row, '.su-sname').value = name;
+    if (den) q(row, '.su-sden').value = den;
+    q(row, '.su-remove').addEventListener('click', function () { row.remove(); refresh(); });
+    list.appendChild(row);
+    refresh();
+  }
+  document.getElementById('su-add').addEventListener('click', function () { addScout(); });
+  list.addEventListener('input', renderWho);
+  list.addEventListener('change', renderWho);
 
-  var pickupWrap = document.getElementById('su-pickup-wrap');
-  Array.prototype.forEach.call(form.querySelectorAll('input[name=overnight]'), function (r) {
-    r.addEventListener('change', function () { pickupWrap.hidden = form.elements.overnight.value !== 'leaving'; });
+  // Saved family info from a previous visit (never includes health notes).
+  var f = form.elements, remember = document.getElementById('su-remember'), saved = load();
+  if (saved && saved.scouts && saved.scouts.length) {
+    f.parent_name.value = String(saved.parent_name || ''); f.phone.value = String(saved.phone || '');
+    f.email.value = String(saved.email || ''); f.emergency.value = String(saved.emergency || '');
+    saved.scouts.slice(0, MAX).forEach(function (s) { addScout(String(s.name || ''), String(s.den || '')); });
+    remember.checked = true;
+    document.getElementById('su-welcome').hidden = false;
+  } else { addScout(); }
+  document.getElementById('su-forget').addEventListener('click', function () { unstore(); location.reload(); });
+
+  // Event checkboxes open their question panel.
+  eventEls.forEach(function (el) {
+    var cb = q(el, '.su-event-head input'), panel = q(el, '.su-panel');
+    cb.addEventListener('change', function () { panel.hidden = !cb.checked; el.classList.toggle('on', cb.checked); });
+  });
+  var lockin = live.lockin;
+  if (lockin) {
+    var pk = q(lockin, '[data-pickup]');
+    Array.prototype.forEach.call(lockin.querySelectorAll('input[name=lockin_overnight]'), function (r) {
+      r.addEventListener('change', function () { pk.hidden = form.elements.lockin_overnight.value !== 'leaving'; });
+    });
+  }
+  // "Sign up" links on the event cards pre-select that event.
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-signup]'), function (a) {
+    a.addEventListener('click', function () {
+      var el = live[a.getAttribute('data-signup')]; if (!el) return;
+      var cb = q(el, '.su-event-head input');
+      if (!cb.disabled && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change')); }
+    });
   });
 
   var err = document.getElementById('su-error'), btn = document.getElementById('su-submit');
-  function fail(msg) { err.textContent = msg; err.hidden = false; }
+  function fail(msg) { err.textContent = msg; err.hidden = false; return false; }
+  function title(el) { return q(el, 'strong').textContent; }
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     err.hidden = true;
-    var scouts = [], ok = true;
-    Array.prototype.forEach.call(list.children, function (row) {
-      var name = row.querySelector('.su-sname').value.trim(), den = row.querySelector('.su-sden').value;
-      if (!name || !den) ok = false; else scouts.push({ name: name, den: den });
-    });
-    var f = form.elements;
-    if (!ok || !scouts.length) return fail('Please enter a name and den for each Scout.');
+    var sc = scoutsNow(), i;
+    for (i = 0; i < sc.length; i++) if (!sc[i].name || !sc[i].den) return fail('Please enter a name and den for each Scout.');
     if (!f.parent_name.value.trim() || !f.phone.value.trim()) return fail('Please enter your name and phone number.');
     if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) return fail('Please enter a valid email address.');
-    if (!f.overnight.value) return fail('Please choose whether you are staying overnight.');
     if (!f.emergency.value.trim()) return fail('Please enter an emergency contact.');
 
-    var body = new URLSearchParams();
-    ['event', 'website', 'parent_name', 'phone', 'email', 'adults', 'overnight', 'pickup', 'emergency', 'health', 'notes'].forEach(function (k) {
-      body.append(k, f[k].value);
-    });
-    if (f.overnight.value !== 'leaving') body.set('pickup', '');
-    body.append('scouts', JSON.stringify(scouts));
+    var chosen = eventEls.filter(function (el) { return q(el, '.su-event-head input').checked; });
+    if (!chosen.length) return fail('Please choose at least one event.');
+    var events = [];
+    for (i = 0; i < chosen.length; i++) {
+      var el = chosen[i], id = el.getAttribute('data-event'), who = [];
+      sc.forEach(function (s, idx) { if (sel[id] && sel[id][s.uid]) who.push(idx); });
+      if (!who.length) return fail('Please choose which Scouts are going to ' + title(el) + '.');
+      var o = { id: id, scouts: who, adults: q(el, '[name=adults]').value };
+      var sib = q(el, '[name=siblings]'); if (sib) o.siblings = sib.value;
+      if (id === 'lockin') {
+        o.overnight = f.lockin_overnight.value;
+        if (!o.overnight) return fail('Please choose whether you are staying overnight at the Lock-In.');
+        o.pickup = o.overnight === 'leaving' ? q(el, '[name=pickup]').value : '';
+      }
+      events.push(o);
+    }
 
-    btn.disabled = true; btn.textContent = 'Sending\u2026';
-    // no-cors: the browser can send the sign-up but the response is hidden, so a returned promise means it was sent.
+    var body = new URLSearchParams();
+    ['website', 'parent_name', 'phone', 'email', 'emergency', 'health', 'notes'].forEach(function (k) { body.append(k, f[k].value); });
+    body.append('scouts', JSON.stringify(sc.map(function (s) { return { name: s.name, den: s.den }; })));
+    body.append('events', JSON.stringify(events));
+
+    btn.disabled = true; btn.textContent = 'Sending…';
+    // no-cors: the browser can send the sign-up but the reply is hidden, so a resolved promise means it was sent.
     fetch(endpoint, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
+      if (remember.checked) {
+        store({ parent_name: f.parent_name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(),
+                emergency: f.emergency.value.trim(), scouts: sc.map(function (s) { return { name: s.name, den: s.den }; }) });
+      } else { unstore(); }
+      chosen.forEach(function (el) {
+        var cb = q(el, '.su-event-head input');
+        done[el.getAttribute('data-event')] = true;
+        cb.checked = false; cb.disabled = true; q(el, '.su-panel').hidden = true;
+        el.classList.remove('on'); el.classList.add('done');
+        q(el, '.su-cost').textContent = '✓ You’re signed up for this one';
+      });
+      document.getElementById('su-thanks-list').textContent = 'Signed up for: ' + chosen.map(title).join(', ') + '.';
+      document.getElementById('su-another').hidden = eventEls.every(function (el) { return done[el.getAttribute('data-event')]; });
       form.hidden = true;
       var t = document.getElementById('su-thanks'); t.hidden = false; t.focus();
       t.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -428,6 +576,12 @@
       btn.disabled = false; btn.textContent = 'Sign up';
       fail('Something went wrong and your sign-up may not have gone through. Please try again, or email cubscoutpack3751@gmail.com.');
     });
+  });
+
+  document.getElementById('su-another').addEventListener('click', function () {
+    document.getElementById('su-thanks').hidden = true;
+    form.hidden = false; btn.disabled = false; btn.textContent = 'Sign up';
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
 </script>
