@@ -421,6 +421,7 @@ body.calendar-page { background: var(--cream-deep); }
 .dot-committee { background: var(--ink-soft); }
 .dot-special { background: var(--green); }
 .dot-popcorn { background: var(--gold); }
+.cal-legend .dot-den { background: transparent; border: 1.5px dashed var(--ink-soft); width: 12px; height: 12px; box-sizing: border-box; }
 
 .cal-grid {
   display: grid;
@@ -471,6 +472,7 @@ table.mini-cal td .num {
 td.mark-pack .num { background: var(--orange); color: #fff; font-weight: 700; }
 td.mark-committee .num { background: #e4dcc4; color: var(--ink-soft); font-weight: 700; border: 1.5px solid var(--ink-soft); }
 td.mark-special .num { background: var(--green); color: #fff; font-weight: 700; }
+td.mark-den .num { background: transparent; color: var(--ink-soft); border: 1.5px dashed var(--ink-soft); box-sizing: border-box; }
 td.mark-popcorn .num { background: var(--gold); color: var(--navy-deep); font-weight: 700; }
 
 .event-list { list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px dashed var(--line); font-size: 12.5px; }
@@ -642,3 +644,5 @@ td.mark-popcorn .num { background: var(--gold); color: var(--navy-deep); font-we
   margin-left: 10px;
   vertical-align: middle;
 }
+
+.den-note { font-size: 13px; color: var(--ink-soft); margin: 10px 0 22px; }
