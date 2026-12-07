@@ -57,7 +57,13 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
 .su-check-line { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 14px; color: var(--ink-soft); cursor: pointer; font-family: var(--font-body); letter-spacing: 0; text-transform: none; }
 .su-check-line input { margin-top: 3px; accent-color: var(--green); }
 .su-form [hidden], .su-thanks [hidden], .su-thanks[hidden], .su-welcome[hidden] { display: none !important; }
+.su-est { font-family: var(--font-label); font-size: 12.5px; letter-spacing: .03em; color: var(--green); font-weight: 600; margin: 10px 0 0; }
+.su-total { font-family: var(--font-display); font-size: 21px; color: var(--navy); margin: 0 0 4px; }
+.su-sub { font-family: var(--font-label); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 16px 0 8px; }
+.su-scout.sib { grid-template-columns: 1fr 110px auto; }
+.su-panel .su-field.wide { max-width: none; }
 @media (max-width: 640px) {
+  .su-scout.sib { grid-template-columns: 1fr; }
   .su-panel { padding-left: 16px; }
   .signup-frame { padding: 20px; }
   .su-grid { grid-template-columns: 1fr; }
@@ -204,7 +210,7 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
           <ul class="meta-list">
             <li><strong>When:</strong> March 5 (6:30 PM) overnight to March 6 (8:00 AM), 2027</li>
             <li><strong>Where:</strong> Base Camp, 6202 Bloomington Rd, Fort Snelling, MN 55111</li>
-            <li><strong>Cost:</strong> To be announced <span class="tbd-tag">TBD</span></li>
+            <li><strong>Cost:</strong> $36 per youth &middot; $12 per adult. Siblings are welcome and pay the youth price.</li>
             <li><strong>Schedule:</strong> Safety intro at 6:30 PM, then climbing and archery until 10:00 PM with a pizza and lemonade break around 8:30 PM. After that, the Pack can run its own games or a movie. Check-out is 8:00 AM, after we clean up the areas we used.</li>
             <li><strong>Bring:</strong> A sleeping bag, pillow, toiletries, closed-toed shoes, comfortable clothes for moving around, and a reusable water bottle.</li>
             <li><strong>Required at check-in:</strong> A Base Camp waiver for every participant, signed by a parent or guardian. Typed signatures and verbal consent are not accepted.</li>
@@ -225,11 +231,11 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
           <ul class="meta-list">
             <li><strong>When:</strong> June 4&ndash;6, 2027</li>
             <li><strong>Where:</strong> To be announced <span class="tbd-tag">TBD</span></li>
-            <li><strong>Cost:</strong> To be announced <span class="tbd-tag">TBD</span></li>
+            <li><strong>Cost:</strong> $20 per family, to help pay for the food</li>
             <li><strong>Meals:</strong> To be announced <span class="tbd-tag">TBD</span></li>
             <li><strong>Contact:</strong> Ryan Bradley &mdash; <a href="mailto:family_accounts@icloud.com">family_accounts@icloud.com</a></li>
             <li>No pets or alcohol permitted.</li>
-            <li>More information coming soon.</li>
+            <li>Siblings are welcome. More information coming soon.</li>
             <li><a href="#signup" data-signup="familycamp">Sign up for Family Camp &darr;</a></li>
           </ul>
         </div>
@@ -249,7 +255,9 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
           <ul class="meta-list">
             <li><strong>When:</strong> August 6&ndash;8, 2027</li>
             <li><strong>Where:</strong> Phillippo Scout Camp, Cannon Falls, MN</li>
-            <li>More information coming soon.</li>
+            <li><strong>Cost:</strong> $160 per youth &middot; $90 per adult. Siblings are welcome and pay the youth price. Includes meals, a patch for every participant, and housing (tent or indoor).</li>
+            <li><strong>Who:</strong> Youth entering 1st&ndash;4th grade in the fall (Tiger through Webelos). An adult attends with every Scout.</li>
+            <li><strong>Check-in:</strong> Friday night, so eat dinner before you arrive. Meals start with Saturday breakfast. Every participant, youth and adult, needs a health form (parts A and B) and a swim classification at camp.</li>
             <li><a href="#signup" data-signup="summercamp">Sign up for Summer Camp &darr;</a></li>
           </ul>
         </div>
@@ -278,7 +286,7 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
       <div class="section-head">
         <span class="eyebrow">Sign-Up</span>
         <h2>Event Sign-Up</h2>
-        <p>Fill in your family once, then choose one event or all of them. You can come back any time to sign up for another. Responses go only to our Pack leaders and are never shown on this site.</p>
+        <p>Fill in your family once, then choose one event or all of them. Siblings are welcome at every event. You can come back any time to sign up for another. Responses go only to our Pack leaders and are never shown on this site.</p>
       </div>
       <div class="signup-frame">
         <div class="signup-soon" hidden>
@@ -302,47 +310,58 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
           </fieldset>
 
           <fieldset>
-            <legend>2 &middot; Your Scouts</legend>
+            <legend>2 &middot; Who in your family might come</legend>
+            <div class="su-sub" style="margin-top:0;">Pack 3751 Scouts</div>
             <div id="su-scouts"></div>
             <button type="button" class="su-add" id="su-add">+ Add another Scout</button>
+            <div class="su-sub">Siblings (optional)</div>
+            <div id="su-sibs"></div>
+            <button type="button" class="su-add" id="su-addsib">+ Add a sibling</button>
+            <p class="su-hint">Siblings are welcome at every event and are priced like Scouts.</p>
           </fieldset>
 
           <fieldset>
             <legend>3 &middot; Choose your events</legend>
             <p class="su-hint" style="margin:0 0 12px;">Pick as many as you like. Each one opens a few quick questions.</p>
 
-            <div class="su-event" data-event="lockin" data-end="2027-03-06" data-cost="">
+            <div class="su-event" data-event="lockin" data-end="2027-03-06" data-youth="36" data-adult="12" data-price="$36 per youth &middot; $12 per adult">
               <label class="su-event-head"><input type="checkbox" name="ev_lockin"><span><strong>Base Camp Lock-In</strong><em>March 5&ndash;6, 2027 &middot; Base Camp, Fort Snelling</em><span class="su-cost"></span></span></label>
               <div class="su-panel" hidden>
                 <div class="su-label">Who is going? <span class="req">*</span></div>
                 <div class="su-who"></div>
-                <div class="su-field"><label>Adults coming along</label><input type="number" name="adults" min="0" max="10" value="1"></div>
+                <div class="su-field"><label>Adults coming along <span class="req">*</span></label><input type="number" name="adults" min="1" max="10" value="1"></div>
+                <div class="su-field wide"><label>Adult names (optional, if more than you)</label><input type="text" name="adult_names" maxlength="200"></div>
                 <div class="su-label" style="margin-bottom:8px;">Overnight stay <span class="req">*</span></div>
                 <div class="su-radio" role="radiogroup">
                   <label><input type="radio" name="lockin_overnight" value="overnight"> <span>Staying overnight</span></label>
                   <label><input type="radio" name="lockin_overnight" value="leaving"> <span>Leaving after the evening activities</span></label>
                 </div>
-                <div class="su-field" data-pickup style="margin-top:14px;max-width:none;" hidden><label>Who will pick up, and about when?</label><input type="text" name="pickup" maxlength="160"></div>
+                <div class="su-field wide" data-pickup style="margin-top:14px;" hidden><label>Who will pick up, and about when?</label><input type="text" name="pickup" maxlength="160"></div>
+                <p class="su-est"></p>
               </div>
             </div>
 
-            <div class="su-event" data-event="familycamp" data-end="2027-06-06" data-cost="">
+            <div class="su-event" data-event="familycamp" data-end="2027-06-06" data-family="20" data-price="$20 per family (helps pay for food)">
               <label class="su-event-head"><input type="checkbox" name="ev_familycamp"><span><strong>Family Camp</strong><em>June 4&ndash;6, 2027 &middot; Location to be announced</em><span class="su-cost"></span></span></label>
               <div class="su-panel" hidden>
-                <p class="su-hint" style="margin:0 0 12px;">Location, cost and meals are still being finalized. Signing up lets us know your family is interested, and we'll send details by email.</p>
+                <p class="su-hint" style="margin:0 0 12px;">Location and meals are still being finalized. Signing up lets us know your family is coming, and we'll send details by email.</p>
                 <div class="su-label">Who is going? <span class="req">*</span></div>
                 <div class="su-who"></div>
-                <div class="su-field"><label>Adults attending</label><input type="number" name="adults" min="0" max="10" value="1"></div>
-                <div class="su-field"><label>Siblings attending (not in the Pack)</label><input type="number" name="siblings" min="0" max="10" value="0"></div>
+                <div class="su-field"><label>Adults attending <span class="req">*</span></label><input type="number" name="adults" min="1" max="10" value="1"></div>
+                <div class="su-field wide"><label>Adult names (optional, if more than you)</label><input type="text" name="adult_names" maxlength="200"></div>
+                <p class="su-est"></p>
               </div>
             </div>
 
-            <div class="su-event" data-event="summercamp" data-end="2027-08-08" data-cost="">
+            <div class="su-event" data-event="summercamp" data-end="2027-08-08" data-youth="160" data-adult="90" data-price="$160 per youth &middot; $90 per adult">
               <label class="su-event-head"><input type="checkbox" name="ev_summercamp"><span><strong>Cub Scout Summer Camp</strong><em>August 6&ndash;8, 2027 &middot; Phillippo Scout Camp, Cannon Falls</em><span class="su-cost"></span></span></label>
               <div class="su-panel" hidden>
+                <p class="su-hint" style="margin:0 0 12px;">An adult needs to attend with every Scout.</p>
                 <div class="su-label">Who is going? <span class="req">*</span></div>
                 <div class="su-who"></div>
-                <div class="su-field"><label>Adults attending</label><input type="number" name="adults" min="0" max="10" value="1"></div>
+                <div class="su-field"><label>Adults attending <span class="req">*</span></label><input type="number" name="adults" min="1" max="10" value="1"></div>
+                <div class="su-field wide"><label>Adult names (optional, if more than you)</label><input type="text" name="adult_names" maxlength="200"></div>
+                <p class="su-est"></p>
               </div>
             </div>
           </fieldset>
@@ -356,7 +375,8 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
             <label class="su-check-line"><input type="checkbox" id="su-remember"> <span>Remember my family info on this device so I don't have to retype it next time (health notes are never saved).</span></label>
           </fieldset>
 
-          <p class="su-hint" style="margin:0 0 16px;">Payment: for now, pay the Pack by check or cash. An online payment link is coming.</p>
+          <p class="su-total" id="su-total" hidden></p>
+          <p class="su-hint" style="margin:0 0 16px;">Payment: for now, pay the Pack by check or cash. An online payment link is coming. Totals are estimates, and Pack leaders will confirm the final amount.</p>
           <div class="su-actions">
             <button type="submit" class="btn btn-primary" id="su-submit">Sign up</button>
             <p class="su-error" id="su-error" role="alert" hidden></p>
@@ -407,19 +427,20 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
 
 <script>
 // Event sign-up: the Apps Script web app URL (ends in /exec) lives in data-endpoint on #signup.
-// Costs: put an amount in data-cost="" on an event (e.g. data-cost="$25 per person") and it appears on the form.
+// Prices live in data-youth / data-adult / data-family on each .su-event (siblings are charged the youth price).
 (function () {
   var sec = document.getElementById('signup');
   if (!sec) return;
   var today = new Date(); today.setHours(0, 0, 0, 0);
   function isPast(str) { var p = str.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]) < today; }
 
-  var live = {}, eventEls = [];
+  var live = {}, eventEls = [], PRICE = {};
   Array.prototype.forEach.call(sec.querySelectorAll('.su-event'), function (el) {
     if (isPast(el.getAttribute('data-end'))) { el.remove(); return; }   // event is over
-    live[el.getAttribute('data-event')] = el; eventEls.push(el);
-    var cost = (el.getAttribute('data-cost') || '').trim();
-    el.querySelector('.su-cost').textContent = cost ? 'Cost: ' + cost : 'Cost: to be announced';
+    var id = el.getAttribute('data-event');
+    live[id] = el; eventEls.push(el);
+    PRICE[id] = { youth: +el.getAttribute('data-youth') || 0, adult: +el.getAttribute('data-adult') || 0, family: +el.getAttribute('data-family') || 0 };
+    el.querySelector('.su-cost').innerHTML = el.getAttribute('data-price') || '';
   });
   Array.prototype.forEach.call(document.querySelectorAll('a[data-signup]'), function (a) {
     if (!live[a.getAttribute('data-signup')]) a.parentNode.hidden = true;
@@ -432,10 +453,12 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
   form.hidden = false;
 
   var DENS = ['Lion', 'Tiger', 'Wolf', 'Bear', 'Webelos', 'Arrow of Light'];
-  var list = document.getElementById('su-scouts'), MAX = 8, uid = 0, sel = {}, done = {};
+  var list = document.getElementById('su-scouts'), sibList = document.getElementById('su-sibs');
+  var MAX = 8, uid = 0, sel = {}, done = {};
   var KEY = 'pack3751-family';
   function q(el, s) { return el.querySelector(s); }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function money(n) { return '$' + n; }
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   function unstore() { try { localStorage.removeItem(KEY); } catch (e) {} }
@@ -445,26 +468,58 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
       return { uid: row.getAttribute('data-uid'), name: q(row, '.su-sname').value.trim(), den: q(row, '.su-sden').value, n: i + 1 };
     });
   }
+  function sibsNow() {
+    return Array.prototype.map.call(sibList.children, function (row, i) {
+      return { uid: row.getAttribute('data-uid'), name: q(row, '.su-sname').value.trim(), age: q(row, '.su-sage').value.trim(), n: i + 1 };
+    });
+  }
+  function everyone() {
+    return scoutsNow().map(function (s) { s.sib = false; return s; })
+      .concat(sibsNow().map(function (s) { s.sib = true; return s; }));
+  }
+
+  function eventTotal(el) {
+    var id = el.getAttribute('data-event'), p = PRICE[id], youth = 0;
+    everyone().forEach(function (pp) { if (sel[id] && sel[id][pp.uid]) youth++; });
+    var adults = parseInt(q(el, '[name=adults]').value, 10) || 0;
+    return p.family ? p.family : youth * p.youth + adults * p.adult;
+  }
+  function updateTotals() {
+    var sum = 0, any = false;
+    eventEls.forEach(function (el) {
+      var id = el.getAttribute('data-event'), cb = q(el, '.su-event-head input');
+      if (!cb.checked || done[id]) return;
+      var t = eventTotal(el); sum += t; any = true;
+      q(el, '.su-est').textContent = (PRICE[id].family ? 'Family price: ' : 'Estimated for this event: ') + money(t);
+    });
+    var tot = document.getElementById('su-total');
+    tot.hidden = !any;
+    tot.textContent = any ? 'Estimated total: ' + money(sum) : '';
+  }
+
   function renderWho() {
-    var sc = scoutsNow();
+    var people = everyone();
     eventEls.forEach(function (el) {
       var id = el.getAttribute('data-event'), box = q(el, '.su-who');
       sel[id] = sel[id] || {};
       box.innerHTML = '';
-      sc.forEach(function (s) {
-        if (sel[id][s.uid] === undefined) sel[id][s.uid] = true;
+      people.forEach(function (pp) {
+        if (sel[id][pp.uid] === undefined) sel[id][pp.uid] = true;
         var lab = document.createElement('label'); lab.className = 'su-check';
-        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = sel[id][s.uid];
-        cb.addEventListener('change', function () { sel[id][s.uid] = cb.checked; });
-        var sp = document.createElement('span'); sp.textContent = s.name || ('Scout ' + s.n);
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = sel[id][pp.uid];
+        cb.addEventListener('change', function () { sel[id][pp.uid] = cb.checked; });
+        var sp = document.createElement('span');
+        sp.textContent = (pp.name || (pp.sib ? 'Sibling ' : 'Scout ') + pp.n) + (pp.sib ? ' (sibling)' : '');
         lab.appendChild(cb); lab.appendChild(sp); box.appendChild(lab);
       });
     });
+    updateTotals();
   }
   function refresh() {
     var n = list.children.length;
     Array.prototype.forEach.call(list.querySelectorAll('.su-remove'), function (b) { b.hidden = n < 2; });
     document.getElementById('su-add').hidden = n >= MAX;
+    document.getElementById('su-addsib').hidden = sibList.children.length >= MAX;
     renderWho();
   }
   function addScout(name, den) {
@@ -482,9 +537,25 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
     list.appendChild(row);
     refresh();
   }
+  function addSib(name, age) {
+    if (sibList.children.length >= MAX) return;
+    var row = document.createElement('div');
+    row.className = 'su-scout sib'; row.setAttribute('data-uid', ++uid);
+    row.innerHTML =
+      '<div class="su-field"><label>Sibling name <span class="req">*</span></label><input type="text" class="su-sname" maxlength="60" autocomplete="off"></div>' +
+      '<div class="su-field"><label>Age <span class="req">*</span></label><input type="number" class="su-sage" min="0" max="17"></div>' +
+      '<button type="button" class="su-remove" aria-label="Remove this sibling">Remove</button>';
+    if (name) q(row, '.su-sname').value = name;
+    if (age) q(row, '.su-sage').value = age;
+    q(row, '.su-remove').addEventListener('click', function () { row.remove(); refresh(); });
+    sibList.appendChild(row);
+    refresh();
+  }
   document.getElementById('su-add').addEventListener('click', function () { addScout(); });
-  list.addEventListener('input', renderWho);
-  list.addEventListener('change', renderWho);
+  document.getElementById('su-addsib').addEventListener('click', function () { addSib(); });
+  list.addEventListener('input', renderWho); list.addEventListener('change', renderWho);
+  sibList.addEventListener('input', renderWho); sibList.addEventListener('change', renderWho);
+  form.addEventListener('input', updateTotals); form.addEventListener('change', updateTotals);
 
   // Saved family info from a previous visit (never includes health notes).
   var f = form.elements, remember = document.getElementById('su-remember'), saved = load();
@@ -492,6 +563,7 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
     f.parent_name.value = String(saved.parent_name || ''); f.phone.value = String(saved.phone || '');
     f.email.value = String(saved.email || ''); f.emergency.value = String(saved.emergency || '');
     saved.scouts.slice(0, MAX).forEach(function (s) { addScout(String(s.name || ''), String(s.den || '')); });
+    (saved.siblings || []).slice(0, MAX).forEach(function (s) { addSib(String(s.name || ''), String(s.age || '')); });
     remember.checked = true;
     document.getElementById('su-welcome').hidden = false;
   } else { addScout(); }
@@ -514,7 +586,7 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
     a.addEventListener('click', function () {
       var el = live[a.getAttribute('data-signup')]; if (!el) return;
       var cb = q(el, '.su-event-head input');
-      if (!cb.disabled && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change')); }
+      if (!cb.disabled && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); }
     });
   });
 
@@ -525,32 +597,37 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     err.hidden = true;
-    var sc = scoutsNow(), i;
+    var sc = scoutsNow(), sb = sibsNow(), i;
     for (i = 0; i < sc.length; i++) if (!sc[i].name || !sc[i].den) return fail('Please enter a name and den for each Scout.');
+    for (i = 0; i < sb.length; i++) if (!sb[i].name || sb[i].age === '') return fail('Please enter a name and age for each sibling, or remove that row.');
     if (!f.parent_name.value.trim() || !f.phone.value.trim()) return fail('Please enter your name and phone number.');
     if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) return fail('Please enter a valid email address.');
     if (!f.emergency.value.trim()) return fail('Please enter an emergency contact.');
 
     var chosen = eventEls.filter(function (el) { return q(el, '.su-event-head input').checked; });
     if (!chosen.length) return fail('Please choose at least one event.');
-    var events = [];
+    var events = [], total = 0;
     for (i = 0; i < chosen.length; i++) {
-      var el = chosen[i], id = el.getAttribute('data-event'), who = [];
-      sc.forEach(function (s, idx) { if (sel[id] && sel[id][s.uid]) who.push(idx); });
-      if (!who.length) return fail('Please choose which Scouts are going to ' + title(el) + '.');
-      var o = { id: id, scouts: who, adults: q(el, '[name=adults]').value };
-      var sib = q(el, '[name=siblings]'); if (sib) o.siblings = sib.value;
+      var el = chosen[i], id = el.getAttribute('data-event'), w = [], ws = [];
+      sc.forEach(function (s, idx) { if (sel[id] && sel[id][s.uid]) w.push(idx); });
+      sb.forEach(function (s, idx) { if (sel[id] && sel[id][s.uid]) ws.push(idx); });
+      if (!w.length && !ws.length) return fail('Please choose who is going to ' + title(el) + '.');
+      var adults = parseInt(q(el, '[name=adults]').value, 10) || 0;
+      if (adults < 1) return fail('Please include at least one adult for ' + title(el) + '.');
+      var o = { id: id, scouts: w, siblings: ws, adults: adults, adult_names: q(el, '[name=adult_names]').value };
       if (id === 'lockin') {
         o.overnight = f.lockin_overnight.value;
         if (!o.overnight) return fail('Please choose whether you are staying overnight at the Lock-In.');
         o.pickup = o.overnight === 'leaving' ? q(el, '[name=pickup]').value : '';
       }
+      total += eventTotal(el);
       events.push(o);
     }
 
     var body = new URLSearchParams();
     ['website', 'parent_name', 'phone', 'email', 'emergency', 'health', 'notes'].forEach(function (k) { body.append(k, f[k].value); });
     body.append('scouts', JSON.stringify(sc.map(function (s) { return { name: s.name, den: s.den }; })));
+    body.append('siblings', JSON.stringify(sb.map(function (s) { return { name: s.name, age: s.age }; })));
     body.append('events', JSON.stringify(events));
 
     btn.disabled = true; btn.textContent = 'Sending…';
@@ -558,7 +635,9 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
     fetch(endpoint, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
       if (remember.checked) {
         store({ parent_name: f.parent_name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(),
-                emergency: f.emergency.value.trim(), scouts: sc.map(function (s) { return { name: s.name, den: s.den }; }) });
+                emergency: f.emergency.value.trim(),
+                scouts: sc.map(function (s) { return { name: s.name, den: s.den }; }),
+                siblings: sb.map(function (s) { return { name: s.name, age: s.age }; }) });
       } else { unstore(); }
       chosen.forEach(function (el) {
         var cb = q(el, '.su-event-head input');
@@ -567,8 +646,10 @@ label.su-check { display: flex; gap: 10px; align-items: center; font-family: var
         el.classList.remove('on'); el.classList.add('done');
         q(el, '.su-cost').textContent = '✓ You’re signed up for this one';
       });
-      document.getElementById('su-thanks-list').textContent = 'Signed up for: ' + chosen.map(title).join(', ') + '.';
+      document.getElementById('su-thanks-list').textContent = 'Signed up for: ' + chosen.map(title).join(', ') +
+        '. Estimated total: ' + money(total) + ' (check or cash to the Pack; leaders will confirm the final amount).';
       document.getElementById('su-another').hidden = eventEls.every(function (el) { return done[el.getAttribute('data-event')]; });
+      updateTotals();
       form.hidden = true;
       var t = document.getElementById('su-thanks'); t.hidden = false; t.focus();
       t.scrollIntoView({ behavior: 'smooth', block: 'center' });
