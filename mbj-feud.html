@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="MBJ Feud: a four-round Family Feud-style game for Meyer Borgman Johnson.">
+<meta name="description" content="MBJ Feud: a Family Feud-style game for Meyer Borgman Johnson.">
 <title>MBJ Feud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: blueprint-grid stage; the answer board is framed like a steel I-beam (flanges top and bottom), team scores flank it. Single committed dark look. */
+/* Layout: blueprint-grid stage; the answer board is framed like a steel I-beam (flanges top and bottom), team scores flank it, host controls and the question bank sit below. Single committed dark look. */
 :root {
   --ink: #0a1830;
   --panel: #10254a;
@@ -78,11 +78,10 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
 }
 .bank::after { content: "ROUND BANK"; position: absolute; left: 50%; top: -11px; transform: translateX(-50%); background: var(--ink); padding: 0 8px; font: 600 12px var(--body); letter-spacing: .2em; white-space: nowrap; color: var(--muted); }
 
-.question {
-  font-family: var(--body); font-weight: 700; font-size: clamp(22px, 2.6vw, 32px); text-align: center; text-wrap: balance;
-  line-height: 1.15; margin: 0; padding: 0 8px;
-}
-.question::before { content: "We surveyed 100 engineers…"; display: block; font-weight: 500; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.qblock { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 0 8px; }
+.qmeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; font-weight: 500; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.chip { font-weight: 700; font-size: 12px; letter-spacing: .14em; padding: 3px 8px; border-radius: 3px; border: 1px solid currentColor; color: var(--amber); }
+.question { font-family: var(--body); font-weight: 700; font-size: clamp(22px, 2.6vw, 32px); text-wrap: balance; line-height: 1.15; margin: 0; }
 
 /* I-beam board */
 .beam { display: flex; flex-direction: column; }
@@ -116,33 +115,48 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
 .back .ans { flex: 1; min-width: 0; padding: 0 12px 0 16px; font: 700 clamp(18px, 2vw, 26px)/1.05 var(--body); text-transform: uppercase; letter-spacing: .02em; }
 .back .pts { align-self: stretch; width: 72px; display: grid; place-items: center; background: var(--ink); color: var(--amber); font-family: var(--display); font-size: 32px; font-variant-numeric: tabular-nums; }
 .tile.empty .front { background: #0f203d; border-color: #1b3560; }
-.tile.empty button { cursor: default; }
 
 .strikes { display: flex; justify-content: center; gap: 10px; min-height: 52px; }
 .strikes i { font-style: normal; font-family: var(--display); font-size: 44px; line-height: 1; color: var(--red); width: 52px; height: 52px; display: grid; place-items: center; border: 3px solid var(--red); border-radius: 6px; opacity: .18; }
 .strikes i.on { opacity: 1; background: rgba(226,59,63,.12); }
 
 /* Host controls */
-.controls { background: var(--panel); border: 1px solid var(--steel); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.controls { background: var(--panel); border: 1px solid var(--steel); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
 .controls h2 { margin: 0; font: 600 13px var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.group { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(130,175,235,.18); }
+.group:first-of-type { border-top: 0; padding-top: 0; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .btn {
   font: 600 17px/1 var(--body); letter-spacing: .04em; color: var(--text); background: #183563; border: 1px solid var(--steel-hi);
   padding: 10px 14px; border-radius: 4px; cursor: pointer;
 }
 .btn:hover { background: #21457d; }
-.btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.btn:focus-visible, .field:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
 .btn.amber { background: var(--amber); color: var(--ink); border-color: var(--amber); }
 .btn.amber:hover { background: #ffc84f; }
 .btn.red { background: var(--red); border-color: var(--red); }
 .btn.sm { padding: 6px 10px; font-size: 15px; }
-.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: var(--muted); cursor: pointer; }
+.toggle { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; color: var(--muted); cursor: pointer; }
 .toggle input { width: 18px; height: 18px; accent-color: var(--amber); }
+.field { font: 600 16px var(--body); color: var(--text); background: var(--ink); border: 1px solid var(--steel-hi); border-radius: 4px; padding: 7px 9px; }
+input.field[type=number] { width: 70px; }
+.lbl { font-size: 16px; color: var(--muted); }
 .keys { font-size: 14px; color: var(--muted); }
 .keys kbd { font: 600 13px var(--body); background: var(--ink); border: 1px solid var(--steel); border-radius: 3px; padding: 1px 6px; color: var(--text); }
 .status { font-size: 16px; color: var(--amber); min-height: 1.2em; }
-.confirm { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); font-size: 16px; }
+.confirm { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 16px; }
+
+/* Question bank */
+details.bankbox > summary { cursor: pointer; font: 600 13px var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+details.bankbox[open] > summary { margin-bottom: 10px; }
+.qlist { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; border: 1px solid rgba(130,175,235,.18); border-radius: 4px; }
+.qlist li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border-top: 1px solid rgba(130,175,235,.1); }
+.qlist li:first-child { border-top: 0; }
+.qlist li.current { background: rgba(243,180,49,.1); }
+.qlist .cat { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.qlist .qt { font-size: 17px; }
+.qlist .tag { font-size: 12px; color: var(--muted); margin-left: 6px; letter-spacing: .08em; text-transform: uppercase; }
 
 /* Overlays */
 .overlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5,10,22,.72); z-index: 20; padding: 16px; }
@@ -163,6 +177,8 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
   .web { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; margin: 0 8px; padding: 10px; }
   .tile { height: 58px; }
   .roundtag { text-align: left; }
+  .qlist li { grid-template-columns: minmax(0, 1fr) auto; }
+  .qlist .cat { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flip { transition: none; }
@@ -180,7 +196,7 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
     </div>
     <div class="roundtag">
       <b id="roundLabel">Round 1 of 4</b>
-      <span id="factorLabel">Load factor 1.0</span>
+      <span id="factorLabel">Single points</span>
     </div>
   </header>
 
@@ -197,7 +213,10 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
 
     <section class="center">
       <div class="bankrow"><div class="bank" id="bank">0</div></div>
-      <h2 class="question" id="question"></h2>
+      <div class="qblock">
+        <div class="qmeta"><span id="surveyed">We surveyed 100 people…</span><span class="chip" id="catChip"></span></div>
+        <h2 class="question" id="question"></h2>
+      </div>
       <div class="beam">
         <div class="flange"></div>
         <div class="web" id="board"></div>
@@ -218,21 +237,49 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
   </div>
 
   <section class="controls" aria-label="Host controls">
-    <h2>Host controls</h2>
-    <div class="row">
-      <button class="btn red" id="strikeBtn">Strike ✕</button>
-      <button class="btn" id="clearStrikes">Clear strikes</button>
-      <button class="btn" id="revealAll">Reveal remaining</button>
-      <button class="btn" id="prevRound">← Previous round</button>
-      <button class="btn" id="nextRound">Next round →</button>
-      <button class="btn amber" id="finalBtn">Final scores</button>
+    <div class="group">
+      <h2>This round</h2>
+      <div class="row">
+        <button class="btn red" id="strikeBtn">Strike ✕</button>
+        <button class="btn" id="clearStrikes">Clear strikes</button>
+        <button class="btn" id="revealAll">Reveal remaining</button>
+        <button class="btn" id="swapBtn">Swap question</button>
+        <button class="btn" id="prevRound">← Previous round</button>
+        <button class="btn" id="nextRound">Next round →</button>
+        <button class="btn amber" id="finalBtn">Final scores</button>
+      </div>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="hostView"> Host peek (shows answers on hidden tiles; keep off on the projector)</label>
+        <label class="toggle"><input type="checkbox" id="soundOn" checked> Sound</label>
+      </div>
+      <div class="keys">Keyboard: <kbd>1</kbd>–<kbd>8</kbd> reveal or hide a tile · <kbd>X</kbd> strike · <kbd>←</kbd> <kbd>→</kbd> change round · <kbd>Esc</kbd> close overlay. Click a revealed tile to hide it again if you opened the wrong one.</div>
     </div>
-    <div class="row">
-      <label class="toggle"><input type="checkbox" id="hostView"> Host peek (shows answers on hidden tiles; keep off on the projector)</label>
-      <label class="toggle"><input type="checkbox" id="soundOn" checked> Sound</label>
-      <span id="resetWrap"><button class="btn sm" id="resetBtn">Reset game</button></span>
+
+    <div class="group">
+      <h2>Game setup</h2>
+      <div class="row">
+        <label class="lbl" for="roundCount">Rounds per game</label>
+        <input class="field" type="number" id="roundCount" min="1" max="30" value="4">
+        <label class="toggle"><input type="checkbox" id="bonusOn" checked> Double and triple points on the last two rounds</label>
+      </div>
+      <div class="row" id="catBoxes"></div>
+      <div class="row">
+        <span id="newGameWrap"></span>
+        <span class="lbl" id="poolInfo"></span>
+      </div>
     </div>
-    <div class="keys">Keyboard: <kbd>1</kbd>–<kbd>8</kbd> reveal or hide a tile · <kbd>X</kbd> strike · <kbd>←</kbd> <kbd>→</kbd> change round · <kbd>Esc</kbd> close overlay. Click a revealed tile to hide it again if you opened the wrong one.</div>
+
+    <div class="group">
+      <details class="bankbox" id="bankBox">
+        <summary>Question bank (pick a specific question for this round)</summary>
+        <div class="row" style="margin-bottom:10px">
+          <select class="field" id="bankFilter" aria-label="Filter by category"></select>
+          <input class="field" id="bankSearch" type="search" placeholder="Search questions" aria-label="Search questions">
+        </div>
+        <ul class="qlist" id="qlist"></ul>
+      </details>
+    </div>
+
     <div class="status" id="status" role="status"></div>
   </section>
 </div>
@@ -248,37 +295,213 @@ header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content:
 </div>
 
 <script>
-const ROUNDS = [
-  { factor: 1, q: "Name something a structural engineer always keeps on their desk.",
-    a: [["Calculator", 32], ["Coffee mug", 22], ["Code book (IBC / ASCE 7)", 14], ["Scale ruler", 12], ["Red pen", 9], ["Hard hat", 6], ["Snacks", 5]] },
-  { factor: 1, q: "Name a reason a project deadline slips.",
-    a: [["Owner changes", 30], ["Waiting on the architect", 21], ["RFIs", 16], ["Permit review", 12], ["Weather", 9], ["MEP clashes", 7], ["Steel lead times", 5]] },
-  { factor: 2, q: "Name something you'd find on a Minnesota jobsite in January.",
-    a: [["Snow", 34], ["Ice", 18], ["Concrete blankets", 15], ["Hot coffee", 12], ["Hand warmers", 9], ["Heated enclosures", 7], ["Frozen ground", 5]] },
-  { factor: 3, q: "Name a load a structural engineer has to design for.",
-    a: [["Dead load", 28], ["Live load", 25], ["Snow load", 18], ["Wind load", 14], ["Seismic", 8], ["Ice / rain", 4], ["Thermal", 3]] }
-];
+/* Question bank: Category | Question | Answer points; Answer points; ... */
+const RAW = `
+E|Name something a structural engineer always keeps on their desk.|Calculator 32;Coffee mug 22;Code book (IBC / ASCE 7) 14;Scale ruler 12;Red pen 9;Hard hat 6;Snacks 5
+E|Name a reason a project deadline slips.|Owner changes 30;Waiting on the architect 21;RFIs 16;Permit review 12;Weather 9;MEP clashes 7;Steel lead times 5
+E|Name a load a structural engineer has to design for.|Dead load 28;Live load 25;Snow load 18;Wind load 14;Seismic 8;Ice / rain 4;Thermal 3
+E|Name a common structural building material.|Steel 33;Concrete 30;Wood 18;Masonry 9;Aluminum 4;Mass timber / CLT 3;Cold-formed steel 3
+E|Name something you wear on a jobsite.|Hard hat 38;Safety vest 24;Steel-toe boots 18;Safety glasses 9;Gloves 7;Ear plugs 4
+E|Name a piece of software structural engineers use.|Revit 30;RISA 20;Excel 18;ETABS 11;SAP2000 8;Enercalc 7;AutoCAD 6
+E|Name something that shows up in an RFI.|Missing dimension 28;Conflict between drawings 24;Substitution request 16;Unclear detail 14;Field condition 10;Connection question 8
+E|Name a type of structural connection.|Bolted 34;Welded 30;Moment connection 14;Shear tab 10;Pinned 7;Bearing 5
+E|Name something that can go wrong with concrete.|Cracking 36;Spalling 18;Low strength breaks 15;Honeycombing 11;Freezing 10;Poor rebar cover 6;Curling 4
+E|Name a type of foundation.|Spread footing 30;Piles 22;Slab on grade 18;Mat foundation 12;Drilled piers / caissons 10;Grade beams 8
+E|Name something an engineer brings to a site visit.|Phone / camera 30;Tape measure 25;Drawings 18;Hard hat 12;Notebook 9;Flashlight 6
+E|Name a type of building a structural engineer might design.|Office building 22;Apartments 20;Hospital 15;School 14;Parking ramp 12;Stadium 9;Church 8
+E|Name a word engineers say that confuses everyone else.|Deflection 28;Moment 22;Shear 18;Factor of safety 12;Load path 10;Torsion 6;Camber 4
+E|Name a famous bridge.|Golden Gate 42;Brooklyn Bridge 22;Stone Arch Bridge 12;Tower Bridge / London Bridge 10;Mackinac Bridge 7;Hennepin Avenue Bridge 4;Sunshine Skyway 3
+E|Name a famous tall building or tower.|Empire State Building 30;Burj Khalifa 26;Willis (Sears) Tower 18;IDS Center 10;One World Trade Center 9;Eiffel Tower 4;Space Needle 3
+E|Name something that gets checked before drawings go out.|Calculations 30;Dimensions 22;General notes 15;Details 13;Sheet numbers 8;Stamp and signature 7;Spelling 5
+E|Name a shape of steel member.|Wide flange / I-beam 35;HSS tube 22;Angle 16;Channel 12;Pipe 8;Plate 4;Tee 3
+E|Name something you'd find on a set of construction drawings.|Plans 30;Sections 22;Details 18;General notes 12;Elevations 10;Schedules 8
+E|Name a reason you'd get a call from the field.|Something doesn't fit 34;Missing information 20;Wrong dimension 15;The pour is tomorrow 12;Failed inspection 10;Change order 9
+E|Name something engineers love to argue about.|Steel vs. concrete 24;Software 20;Rounding 16;Imperial vs. metric 14;Who ate the leftovers 10;Line weights and fonts 9;Best calculator 7
+E|Name something you'd find in a parking ramp.|Cars 30;Columns 22;Ramps 16;Oil stains 12;Elevator 9;Pay station 6;Expansion joints 5
+E|Name something that makes a building move.|Wind 40;Earthquakes 25;Temperature changes 14;People 9;Settlement 7;Trains and traffic 5
+E|Name a piece of equipment used to build a structure.|Crane 30;Hammer 18;Welder 16;Drill 12;Concrete pump 10;Level 8;Nail gun 6
+E|Name a trade you'd see on a jobsite.|Carpenter 26;Electrician 22;Ironworker 16;Plumber 14;Concrete finisher 10;Crane operator 7;Welder 5
+E|Name something that always seems to be late on a project.|Drawings 26;Steel delivery 22;Payments 16;Submittals 14;Lunch 10;Inspections 7;Owner decisions 5
+E|Name something you'd find in a building code book.|Load tables 28;Equations 20;Exceptions 18;Definitions 14;Snow load maps 10;Fine print 6;Highlighter marks 4
+E|Name something engineers check twice.|Calculations 34;Units 20;Dimensions 18;Loads 12;An email before sending 8;Stamp and signature 8
+E|Name a reason a beam might fail.|Overloaded 36;Undersized 22;Bad connection 14;Corrosion or rot 12;Fire 9;Calculation error 7
+E|Name something a contractor always asks for.|More time 30;More money 26;Clarification 18;A substitution 12;Faster answers 9;Approval 5
+E|Name a famous engineer or architect.|Frank Lloyd Wright 36;Gustave Eiffel 18;Leonardo da Vinci 14;Frank Gehry 12;I. M. Pei 8;Nikola Tesla 7;Zaha Hadid 5
+E|Name something that's hard to fix after the concrete is poured.|Missing embeds 26;Rebar placement 22;Slab elevation 16;Cracks 14;Sleeve locations 12;Anchor bolts 10
+E|Name a part of a building's structure.|Columns 30;Beams 26;Foundation 18;Walls 12;Roof 8;Floor slab 6
+E|Name something you say when you find an error on a drawing.|"Oops" 30;"Who drew this?" 24;"Not it" 14;A word we can't say here 14;"Good catch" 10;"Revision cloud time" 8
+E|Name something a structural engineer stamps.|Drawings 48;Calculations 30;Letters 10;Reports 8;Specifications 4
+E|Name a natural disaster buildings are designed to survive.|Earthquake 34;Tornado 22;Hurricane 18;Flood 12;Blizzard 8;Fire 6
+E|Name something that sits on a building's roof.|HVAC units 32;Snow 20;Solar panels 16;Antennas 10;Skylights 8;Roof drains 7;Pigeons 7
+E|Name a type of wall.|Shear wall 28;Retaining wall 22;Load-bearing wall 18;Curtain wall 14;Partition wall 10;Firewall 8
+E|Name something you'd find in an engineer's inbox.|RFIs 30;Meeting invites 22;Submittals 18;Spam 12;Shop drawings 10;Lunch orders 8
+E|Name something that gets delivered to a jobsite.|Concrete 30;Steel 26;Lumber 18;Rebar 12;Porta-potties 8;Coffee and donuts 6
+E|Name something engineers do on Friday afternoons.|Leave early 32;Send emails 20;Timesheets 18;Happy hour 14;Check calcs 9;Plan the weekend 7
+E|Name a unit of measurement engineers use.|Kips 26;Feet 22;Inches 18;PSI 14;Pounds 10;PSF 6;Newtons 4
+E|Name something you'd see in a structural detail.|Bolts 26;Welds 22;Rebar 18;Dimensions 14;Notes 12;Section cut 8
+E|Name a part of a construction crane.|Hook 30;Cable 20;Operator cab 16;Counterweight 14;Boom / jib 12;Warning light 8
+E|Name a reason to celebrate at an engineering firm.|Project finished 30;Topping out 20;New client 18;Birthday 14;Passing the PE exam 10;Holiday party 8
+E|Name something that keeps an engineer up at night.|Deadlines 30;A missed calc 26;Snow loads 14;Too much coffee 12;Calls from the site 10;Kids 8
+H|Name something you put on a Christmas tree.|Lights 34;Ornaments 28;Star 14;Tinsel 10;Angel 7;Garland 7
+H|Name a Christmas movie.|Home Alone 26;Elf 22;A Christmas Story 18;It's a Wonderful Life 12;Christmas Vacation 10;The Grinch 7;Die Hard 5
+H|Name one of Santa's reindeer.|Rudolph 38;Dasher 16;Comet 12;Blitzen 10;Donner 9;Prancer 8;Cupid 7
+H|Name a Christmas cookie.|Sugar cookie 30;Gingerbread 24;Peanut butter blossom 16;Snickerdoodle 12;Spritz 8;Shortbread 6;Krumkake 4
+H|Name something people leave out for Santa.|Cookies 52;Milk 30;Carrots 10;A note 5;Beer 3
+H|Name a Christmas song.|Jingle Bells 30;Silent Night 18;Rudolph the Red-Nosed Reindeer 16;All I Want for Christmas Is You 14;White Christmas 10;Frosty the Snowman 7;Deck the Halls 5
+H|Name something you'd find in a Christmas stocking.|Candy 38;Oranges 16;Small toys 14;Socks 10;Gift card 9;Coal 8;Toothbrush 5
+H|Name something people do on Christmas Eve.|Go to church 30;Open one gift 22;Family dinner 18;Watch movies 12;Wrap last-minute gifts 10;Track Santa 8
+H|Name a gift nobody really wants.|Socks 28;Fruitcake 22;Ugly sweater 18;Coal 12;Gym membership 10;A re-gift 10
+H|Name something you'd see at an office holiday party.|Food 30;Drinks 26;White elephant gifts 16;Ugly sweaters 12;Awkward dancing 9;Speeches 7
+H|Name a food served at a holiday dinner.|Ham 28;Turkey 22;Mashed potatoes 16;Cookies 14;Prime rib 10;Lefse 6;Lutefisk 4
+H|Name something you'd see in a nativity scene.|Baby Jesus 34;Mary 22;Joseph 14;Wise men 12;Animals 9;Shepherds 5;Star 4
+H|Name something you love about winter.|Snow 26;The holidays 22;Hot cocoa 18;Skiing 14;Fireplace 12;Sledding 8
+H|Name a character from a Christmas movie.|Kevin McCallister 24;Buddy the Elf 22;The Grinch 18;Ralphie 14;Clark Griswold 10;George Bailey 7;Scrooge 5
+H|Name something you need to build a snowman.|Snow 38;Carrot 22;Coal or buttons 14;Hat 10;Scarf 8;Sticks 8
+H|Name a winter holiday.|Christmas 48;Hanukkah 20;New Year's 18;Kwanzaa 8;Winter Solstice 6
+H|Name something people do on New Year's Eve.|Watch the ball drop 30;Kiss someone 22;Champagne toast 18;Go to a party 14;Make resolutions 10;Fall asleep early 6
+H|Name a common New Year's resolution.|Lose weight 34;Exercise more 24;Save money 14;Eat healthier 12;Quit smoking or drinking 9;Read more 7
+H|Name something you'd find at a Christmas tree lot.|Trees 40;Hot cocoa 16;Saw 12;Netting / twine 10;Wreaths 10;Santa 6;Mud 6
+H|Name something that makes Christmas stressful.|Shopping 30;Money 24;Family 18;Travel 12;Cooking 9;Wrapping 7
+H|Name an easy gift to buy for a coworker.|Gift card 34;Candle 18;Mug 14;Candy 14;Wine 12;Socks 8
+H|Name something that goes on a gingerbread house.|Gumdrops 28;Frosting 24;Candy canes 18;Peppermints 12;M&Ms 10;Sprinkles 8
+H|Name a word that rhymes with "snow."|Go 24;Blow 20;Low 16;Toe 14;Know 12;Slow 8;Show 6
+H|Name something you might hang on your front door in December.|Wreath 56;Lights 14;Bow 12;Mistletoe 10;A sign 8
+H|Name a holiday drink.|Eggnog 34;Hot cocoa 28;Mulled wine 12;Hot toddy 10;Peppermint mocha 9;Tom and Jerry 7
+H|Name a way people decorate the outside of their house.|Lights 44;Inflatables 18;Wreath 12;Light-up reindeer 10;Garland 8;Nativity scene 8
+H|Name something kids ask Santa for.|Toys 28;Video games 22;A puppy 16;Bike 14;Phone 12;Lego 8
+H|Name a Christmas tradition.|Opening presents 26;Decorating the tree 24;Church 14;Baking cookies 12;Advent calendar 10;Elf on the Shelf 8;Caroling 6
+H|Name something that sells out every December.|Toys 28;Batteries 18;Wrapping paper 16;Tape 14;Game consoles 12;Butter 12
+H|Name something Santa does after Christmas.|Sleeps 40;Goes on vacation 22;Eats leftovers 12;Goes on a diet 10;Feeds the reindeer 10;Starts on next year 6
+M|Name something you'd find on a Minnesota jobsite in January.|Snow 34;Ice 18;Concrete blankets 15;Hot coffee 12;Hand warmers 9;Heated enclosures 7;Frozen ground 5
+M|Name a Minnesota sports team.|Vikings 36;Twins 22;Wild 16;Timberwolves 14;Lynx 6;Gophers 4;Minnesota United 2
+M|Name a food you'd find at a Minnesota potluck.|Hotdish 40;Bars 18;Jell-O salad 14;Tater tots 10;Swedish meatballs 8;Wild rice soup 6;Lefse 4
+M|Name something you'd see at the Minnesota State Fair.|Food on a stick 34;Cheese curds 20;Butter sculptures 14;Rides 12;Animals 10;Sweet Martha's cookies 6;Giant Slide 4
+M|Name something Minnesotans say.|"Ope" 34;"You betcha" 24;"Uff da" 16;"Oh for cute" 10;"Don'tcha know" 8;"Could be worse" 8
+M|Name a reason Minnesotans go "up north."|The cabin 38;Fishing 24;The lake 14;Getting away 10;Hunting 8;Snowmobiling 6
+M|Name something you need to survive a Minnesota winter.|Winter coat 32;Snow shovel 20;Boots 16;Remote car starter 12;Hat and gloves 10;Patience 10
+M|Name a Minneapolis landmark.|Spoonbridge and Cherry 26;Stone Arch Bridge 20;Mall of America 16;IDS Center 12;U.S. Bank Stadium 12;Target Field 8;Minnehaha Falls 6
+M|Name a Minnesota lake.|Lake Superior 30;Lake Minnetonka 20;Bde Maka Ska 16;Mille Lacs 14;Lake of the Isles 8;Lake Harriet 8;Leech Lake 4
+M|Name something you'd find in a Minneapolis skyway.|Shops 26;Coffee shops 22;Office workers 18;Food court 14;Signs and maps 10;Lost visitors 10
+M|Name a company or product from Minnesota.|Target 30;3M 18;General Mills / Cheerios 16;Best Buy 14;Post-it Notes 10;SPAM 8;Polaris 4
+M|Name a famous Minnesotan.|Prince 40;Bob Dylan 22;Judy Garland 10;F. Scott Fitzgerald 8;Charles Schulz 8;Kirby Puckett 6;Josh Hartnett 6
+M|Name something Minnesotans do in the summer.|Go to the lake 34;Fish 20;Boat 14;Grill 12;Swat mosquitoes 10;Go to the cabin 10
+M|Name something you'd see on a frozen lake.|Ice fishing house 36;Snowmobiles 20;Trucks 16;Hockey rink 12;Holes in the ice 8;Ice skaters 8
+M|Name a Minnesota winter activity.|Ice fishing 28;Skiing 20;Snowmobiling 16;Hockey 14;Sledding 12;Shoveling 10
+M|Name something that comes with a Minnesota spring.|Potholes 30;Mud 20;Mosquitoes 16;Rain 14;Melting snow 12;Road construction 8
+M|Name a Minnesota city other than Minneapolis.|St. Paul 34;Duluth 22;Rochester 16;Bloomington 10;St. Cloud 8;Mankato 6;Bemidji 4
+M|Name a Minnesota weather complaint.|Cold 38;Snow 22;Wind chill 14;Humidity 10;Ice 8;Mosquitoes 8
+M|Name something you'd buy at a Minnesota gas station.|Coffee 26;Snacks 22;Gas 18;Bait 12;Lottery tickets 10;Windshield washer fluid 6;Pizza 6
+M|Name a reason Twin Cities traffic is bad.|Construction 36;Snow 24;Accidents 16;Rush hour 12;Game day 6;Slow drivers 6
+O|Name something in the office breakroom.|Coffee maker 34;Fridge 22;Microwave 18;Snacks 12;Water cooler 8;Dirty dishes 6
+O|Name something people bring to a meeting.|Laptop 30;Coffee 26;Notebook 18;Phone 12;Pen 8;Snacks 6
+O|Name an excuse for being late to work.|Traffic 40;Overslept 20;Kids 14;Weather 12;Car trouble 8;Alarm didn't go off 6
+O|Name something annoying on a video call.|"You're on mute" 32;Bad internet 24;Background noise 16;Echo 12;Kids or pets 10;Frozen screen 6
+O|Name something people take home from the office.|Pens 40;Sticky notes 18;Paper clips 12;Snacks 12;Stapler 10;Coffee pods 8
+O|Name something you'd find in a desk drawer.|Pens 30;Snacks 22;Paper clips 14;Sticky notes 12;Phone charger 10;Gum 8;Pain reliever 4
+O|Name a reason to leave work early.|Doctor's appointment 30;Sick kid 24;Feeling sick 16;It's Friday 12;Bad weather 10;Game or event 8
+O|Name a popular lunch order.|Sandwich 28;Pizza 22;Salad 18;Burger 12;Burrito bowl 10;Tacos 10
+O|Name something people say in meetings.|"Let's circle back" 26;"Any questions?" 20;"Can you hear me?" 18;"Sorry, go ahead" 12;"Let's take this offline" 14;"Next slide" 10
+O|Name something that breaks in an office.|Printer 46;Copier 16;Coffee maker 14;Wi-Fi 12;Chair 6;Elevator 6
+O|Name something you do on your first day at a new job.|Meet coworkers 30;Fill out paperwork 26;Set up your computer 18;Tour the office 12;Get lost 8;Team lunch 6
+O|Name something hanging on an office wall.|Clock 26;Whiteboard 22;Artwork 18;Calendar 14;Window 10;License or diploma 10
+O|Name a reason the office fridge gets cleaned out.|It smells 42;Moldy food 24;Too full 14;It's Friday 10;Before a holiday 6;Someone complained 4
+O|Name something that's always running out at the office.|Coffee 36;Paper 20;Toner 16;Snacks 12;Pens 10;Sticky notes 6
+O|Name something you'd find on a coworker's desk.|Photos 28;Plants 22;Coffee mug 18;Computer 14;Snacks 10;Figurines 8
+O|Name a way to celebrate a coworker's birthday.|Cake 44;Card 22;Lunch 16;Decorations 8;Singing 6;Day off 4
+O|Name a way people waste time at work.|Social media 34;Chatting 24;Email 14;Coffee breaks 12;Online shopping 10;Meetings 6
+O|Name something you'd see in an email signature.|Name 30;Phone number 24;Job title 18;Company logo 14;Address 8;Pronouns 6
+O|Name a work perk people love.|Free food 30;Working from home 26;Extra PTO 18;Bonuses 12;Flexible hours 8;Happy hour 6
+O|Name something you'd do if you won the lottery while at work.|Quit 46;Buy everyone lunch 18;Scream 12;Go home 10;Call family 8;Keep it quiet 6
+G|Name something you keep in your car.|Phone charger 26;Sunglasses 20;Ice scraper 16;Napkins 12;Umbrella 10;Snacks 8;Spare change 8
+G|Name something you take camping.|Tent 36;Sleeping bag 22;Flashlight 14;S'mores supplies 10;Bug spray 8;Cooler 6;Matches 4
+G|Name something you roast over a campfire.|Marshmallows 50;Hot dogs 30;Brats 8;Corn 6;Potatoes 6
+G|Name something you'd find at a picnic.|Ants 30;Sandwiches 22;Blanket 18;Basket 12;Watermelon 10;Potato salad 8
+G|Name something you bring to the beach.|Towel 34;Sunscreen 26;Umbrella 12;Cooler 10;Sunglasses 10;Book 8
+G|Name a reason a car won't start.|Dead battery 50;Out of gas 20;Bad starter 12;Too cold 10;Wrong key 4;Alternator 4
+G|Name something people do at a red light.|Check their phone 34;Change the radio 20;Sing 14;Look at the car next to them 12;Eat 10;Pick their nose 10
+G|Name something you'd find in a glove compartment.|Registration and insurance 36;Napkins 20;Owner's manual 16;Pens 10;Sunglasses 10;Tire gauge 8
+G|Name something people pack for a road trip.|Snacks 36;Music / playlist 18;Pillow 14;Phone charger 12;Map or GPS 10;Clothes 10
+G|Name a pizza topping.|Pepperoni 44;Sausage 18;Mushrooms 12;Extra cheese 10;Onions 6;Pineapple 6;Olives 4
+G|Name something you'd see at a baseball game.|Hot dogs 30;Players 20;Peanuts 14;Gloves 12;Beer 10;Mascot 8;Scoreboard 6
+G|Name a reason to call in sick.|Flu 30;Cold 22;Stomach bug 18;Headache 12;Sick kid 10;Mental health day 8
+G|Name something people are afraid of.|Spiders 32;Heights 22;Snakes 16;Clowns 12;Public speaking 10;The dark 8
+G|Name a household chore nobody likes.|Dishes 30;Laundry 24;Cleaning the toilet 18;Vacuuming 12;Taking out the trash 10;Mowing 6
+G|Name something you need to bake a cake.|Flour 30;Eggs 26;Sugar 18;Oven 12;Butter 8;Pan 6
+G|Name an animal you might see at a campground.|Deer 30;Raccoon 22;Squirrel 18;Bear 14;Chipmunk 8;Skunk 8
+G|Name something you'd find in a junk drawer.|Batteries 26;Rubber bands 18;Tape 16;Pens 14;Keys 12;Takeout menus 8;Scissors 6
+G|Name something people do at a wedding.|Dance 34;Cry 20;Eat 16;Drink 14;Kiss 10;Throw the bouquet 6
+G|Name a breakfast food.|Eggs 32;Pancakes 22;Bacon 18;Cereal 12;Waffles 8;Toast 8
+G|Name something with wheels.|Car 36;Bike 22;Skateboard 12;Shopping cart 10;Wheelchair 8;Wagon 6;Suitcase 6
+G|Name something you take on a fishing trip.|Fishing pole 38;Bait 24;Tackle box 14;Cooler 12;Hat 6;Life jacket 6
+G|Name something you'd find in a hotel room.|Bed 30;TV 20;Towels 16;Mini fridge 12;Bible 10;Coffee maker 6;Ice bucket 6
+G|Name a board game.|Monopoly 40;Scrabble 16;Clue 14;Sorry! 10;Candy Land 8;Risk 6;Catan 6
+G|Name something people forget when they travel.|Phone charger 34;Toothbrush 22;Underwear 14;Passport 12;Medicine 10;Swimsuit 8
+G|Name something you do on a snow day.|Sledding 30;Sleep in 22;Drink hot cocoa 16;Build a snowman 12;Watch movies 12;Shovel 8
+G|Name a fast food restaurant.|McDonald's 40;Burger King 16;Wendy's 14;Taco Bell 12;Culver's 10;Subway 8
+G|Name something that's sticky.|Glue 30;Honey 26;Tape 18;Gum 12;Syrup 10;Candy 4
+G|Name something in a first aid kit.|Bandages 44;Gauze 16;Antiseptic 14;Medical tape 10;Scissors 8;Tweezers 8
+G|Name a reason someone might be in a bad mood.|Hungry 30;Tired 26;Traffic 14;Work 12;Weather 10;Their team lost 8
+G|Name something you'd put in a time capsule.|Photos 30;Newspaper 22;Letter 18;Coins 12;Toy 10;Phone 8
+G|Name something people do at a tailgate.|Grill 34;Drink 28;Play bags / cornhole 16;Eat 10;Cheer 6;Paint their faces 6
+G|Name something people collect.|Stamps 28;Coins 24;Baseball cards 18;Shot glasses 10;Magnets 10;Rocks 10
+G|Name something you'd find at a hardware store.|Tools 30;Nails and screws 22;Paint 18;Lumber 14;Grills 8;Key cutting 8
+G|Name something people do before bed.|Brush their teeth 38;Check their phone 22;Read 14;Shower 12;Watch TV 8;Pray 6
+G|Name a sound you hear at a campsite.|Crickets 26;Crackling fire 22;Owls 16;Wind 12;Snoring 12;Loons 8;Rain 4
+`;
+const CATS = { E: "Engineering", H: "Holiday", M: "Minnesota", O: "Office Life", G: "Grab Bag" };
+const BANK = RAW.trim().split("\n").map((line, id) => {
+  const [cat, q, a] = line.split("|");
+  const ans = a.split(";").map(s => { const m = s.trim().match(/^(.*\S)\s+(\d+)$/); return [m[1], +m[2]]; })
+    .sort((x, y) => y[1] - x[1]).slice(0, 8);
+  return { id, cat, q, a: ans };
+});
 const SLOTS = 8;
-const KEY = "mbj-feud-v1";
+const KEY = "mbj-feud-v2";
 
-function fresh() {
-  return {
-    round: 0, bank: 0, strikes: 0, hostView: false, sound: true,
-    teams: [{ name: "Team Steel", score: 0 }, { name: "Team Concrete", score: 0 }],
-    revealed: ROUNDS.map(r => r.a.map(() => false)),
-    awarded: ROUNDS.map(() => false)
-  };
+const $ = id => document.getElementById(id);
+const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+
+function blankRound(id) { return { id, revealed: BANK[id].a.map(() => false), awarded: false }; }
+
+function pickQuestions(n, exclude = []) {
+  const cats = S.settings.cats;
+  const ok = q => cats[q.cat] && !exclude.includes(q.id);
+  let pool = BANK.filter(q => ok(q) && !S.used.includes(q.id));
+  if (pool.length < n) { S.used = S.used.filter(id => !BANK[id] || !cats[BANK[id].cat]); pool = BANK.filter(ok); }
+  const picked = shuffle(pool.slice()).slice(0, n).map(q => q.id);
+  S.used.push(...picked);
+  return picked;
 }
+
+function freshState(prev) {
+  const s = {
+    v: 2, round: 0, bank: 0, strikes: 0, hostView: false, sound: true,
+    teams: [{ name: "Team Steel", score: 0 }, { name: "Team Concrete", score: 0 }],
+    settings: { count: 4, bonus: true, cats: { E: true, H: true, M: true, O: true, G: true } },
+    used: [], rounds: []
+  };
+  if (prev) { s.teams.forEach((t, i) => t.name = prev.teams[i].name); s.settings = prev.settings; s.used = prev.used; s.sound = prev.sound; }
+  return s;
+}
+
 let S;
-function load() {
-  try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); if (s && s.teams && s.revealed && s.revealed.length === ROUNDS.length) return s; } } catch (e) {}
-  return fresh();
+function valid(s) { return s && s.v === 2 && Array.isArray(s.rounds) && s.rounds.length && s.rounds.every(r => BANK[r.id]); }
+function load(seed) {
+  if (valid(seed)) return seed;
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) return s; } catch (e) {}
+  const s = freshState(); S = s; s.rounds = pickQuestions(s.settings.count).map(blankRound); return s;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
-const $ = id => document.getElementById(id);
+function factor(i) {
+  const n = S.rounds.length;
+  if (!S.settings.bonus || n < 3) return 1;
+  if (i === n - 1) return n >= 4 ? 3 : 2;
+  if (i === n - 2 && n >= 4) return 2;
+  return 1;
+}
 
-/* Sound (starts only after a click/keypress) */
+/* Sound (starts only after a click or keypress) */
 let ctx = null;
 function tone(freq, dur, type, when = 0, vol = .18) {
   if (!S.sound) return;
@@ -295,20 +518,24 @@ const buzz = () => { tone(110, .7, "sawtooth", 0, .22); tone(116, .7, "square", 
 const fanfare = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .4, "triangle", i * .14));
 
 function say(msg) { $("status").textContent = msg; }
+const cur = () => S.rounds[S.round];
+const curQ = () => BANK[cur().id];
 
 function render() {
-  const r = ROUNDS[S.round];
-  $("roundLabel").textContent = `Round ${S.round + 1} of ${ROUNDS.length}`;
-  $("factorLabel").textContent = r.factor === 1 ? "Load factor 1.0" : `Load factor ${r.factor}.0 · ${r.factor === 2 ? "double" : "triple"} points`;
-  $("question").textContent = r.q;
+  const R = cur(), Q = curQ(), f = factor(S.round);
+  $("roundLabel").textContent = `Round ${S.round + 1} of ${S.rounds.length}`;
+  $("factorLabel").textContent = f === 1 ? "Single points" : (f === 2 ? "Double points ×2" : "Triple points ×3");
+  $("question").textContent = Q.q;
+  $("catChip").textContent = CATS[Q.cat];
+  $("surveyed").textContent = Q.cat === "E" ? "We surveyed 100 engineers…" : "We surveyed 100 people…";
   $("bank").textContent = S.bank;
 
   const board = $("board");
   board.innerHTML = "";
   for (let i = 0; i < SLOTS; i++) {
-    const ans = r.a[i];
+    const ans = Q.a[i];
     const tile = document.createElement("div");
-    tile.className = "tile" + (ans ? (S.revealed[S.round][i] ? " open" : "") : " empty");
+    tile.className = "tile" + (ans ? (R.revealed[i] ? " open" : "") : " empty");
     if (ans) {
       tile.innerHTML = `<button aria-label="Answer ${i + 1}"><div class="flip">
         <div class="side front"><span class="num">${i + 1}</span>${S.hostView ? `<span class="peek"></span>` : ""}</div>
@@ -328,35 +555,43 @@ function render() {
     const inp = $("teamName" + i);
     if (document.activeElement !== inp) inp.value = t.name;
     $("score" + i).textContent = t.score;
-    $("award" + i).disabled = S.bank === 0 || S.awarded[S.round];
+    $("award" + i).disabled = S.bank === 0 || R.awarded;
   });
   const lead = S.teams[0].score === S.teams[1].score ? -1 : (S.teams[0].score > S.teams[1].score ? 0 : 1);
   $("team0").classList.toggle("lead", lead === 0);
   $("team1").classList.toggle("lead", lead === 1);
 
   $("prevRound").disabled = S.round === 0;
-  $("nextRound").disabled = S.round === ROUNDS.length - 1;
+  $("nextRound").disabled = S.round === S.rounds.length - 1;
   $("hostView").checked = S.hostView;
   $("soundOn").checked = S.sound;
+  $("bonusOn").checked = S.settings.bonus;
+  if (document.activeElement !== $("roundCount")) $("roundCount").value = S.settings.count;
+  Object.keys(CATS).forEach(c => { $("cat" + c).checked = !!S.settings.cats[c]; });
+  const selected = BANK.filter(q => S.settings.cats[q.cat]);
+  const fresh = selected.filter(q => !S.used.includes(q.id)).length;
+  $("poolInfo").textContent = `${selected.length} questions in the selected topics · ${fresh} not played yet`;
+  if ($("bankBox").open) renderBank();
   save();
 }
 
+function rebank() {
+  const R = cur(), Q = curQ(), f = factor(S.round);
+  S.bank = R.awarded ? 0 : Q.a.reduce((sum, a, i) => sum + (R.revealed[i] ? a[1] * f : 0), 0);
+}
+
 function toggle(i) {
-  const r = ROUNDS[S.round];
-  if (!r.a[i]) return;
-  const was = S.revealed[S.round][i];
-  S.revealed[S.round][i] = !was;
-  if (!S.awarded[S.round]) S.bank += (was ? -1 : 1) * r.a[i][1] * r.factor;
-  if (!was) ding();
-  say(was ? `Hid answer ${i + 1}.` : "");
-  render();
+  const R = cur();
+  if (!curQ().a[i]) return;
+  R.revealed[i] = !R.revealed[i];
+  if (R.revealed[i]) { ding(); say(""); } else say(`Hid answer ${i + 1}.`);
+  rebank(); render();
 }
 
 function strike() {
   S.strikes = Math.min(3, S.strikes + 1);
   buzz();
-  const bx = $("bigx");
-  bx.innerHTML = "<span>X</span>".repeat(S.strikes);
+  $("bigx").innerHTML = "<span>X</span>".repeat(S.strikes);
   $("xOverlay").hidden = false;
   clearTimeout(strike.t);
   strike.t = setTimeout(() => { $("xOverlay").hidden = true; }, 1300);
@@ -365,10 +600,11 @@ function strike() {
 }
 
 function award(t) {
-  if (!S.bank || S.awarded[S.round]) return;
+  const R = cur();
+  if (!S.bank || R.awarded) return;
   const pts = S.bank;
   S.teams[t].score += pts;
-  S.awarded[S.round] = true;
+  R.awarded = true;
   S.bank = 0;
   fanfare();
   say(`${S.teams[t].name} takes ${pts} points. Use "Reveal remaining" to show the rest of the board.`);
@@ -377,17 +613,71 @@ function award(t) {
 
 function goRound(d) {
   const n = S.round + d;
-  if (n < 0 || n >= ROUNDS.length) return;
-  if (S.bank && !S.awarded[S.round]) say(`Round ${S.round + 1} still had ${S.bank} unawarded points; they were cleared.`);
-  else say("");
-  S.round = n; S.strikes = 0;
-  S.bank = 0;
-  if (!S.awarded[n]) {
-    // Rebuild bank from anything already revealed in this round
-    const r = ROUNDS[n];
-    S.revealed[n].forEach((v, i) => { if (v) S.bank += r.a[i][1] * r.factor; });
-  }
+  if (n < 0 || n >= S.rounds.length) return;
+  if (S.bank && !cur().awarded) say(`Round ${S.round + 1} still had ${S.bank} unawarded points.`); else say("");
+  S.round = n; S.strikes = 0; rebank(); render();
+}
+
+function useQuestion(id) {
+  const R = cur();
+  if (R.awarded) say(`Swapped the question. Points already awarded this round stay on the scoreboard.`);
+  else say(`New question for round ${S.round + 1}.`);
+  S.rounds[S.round] = blankRound(id);
+  if (!S.used.includes(id)) S.used.push(id);
+  S.strikes = 0; rebank(); render();
+}
+
+function swapQuestion() {
+  const inGame = S.rounds.map(r => r.id);
+  const [id] = pickQuestions(1, inGame);
+  if (id === undefined) { say("No other questions match the selected topics."); return; }
+  useQuestion(id);
+}
+
+function newGame() {
+  const n = Math.max(1, Math.min(30, parseInt($("roundCount").value, 10) || 4));
+  S.settings.count = n;
+  if (!Object.values(S.settings.cats).some(Boolean)) { say("Pick at least one topic first."); return; }
+  const prev = S;
+  S = freshState(prev);
+  S.rounds = pickQuestions(n).map(blankRound);
+  say(`New game: ${S.rounds.length} rounds. Scores are back to zero.`);
   render();
+}
+
+function newGameButton() {
+  const w = $("newGameWrap");
+  w.innerHTML = `<button class="btn amber" id="newGameBtn">Start new game</button>`;
+  $("newGameBtn").onclick = () => {
+    const scored = S.teams.some(t => t.score > 0);
+    if (!scored) { newGame(); return; }
+    w.innerHTML = `<span class="confirm">This clears both scores. <button class="btn sm red" id="yesNew">Start new game</button><button class="btn sm" id="noNew">Cancel</button></span>`;
+    $("yesNew").onclick = () => { newGameButton(); newGame(); };
+    $("noNew").onclick = newGameButton;
+  };
+}
+
+function renderBank() {
+  const f = $("bankFilter").value, s = $("bankSearch").value.trim().toLowerCase();
+  const curId = cur().id, inGame = S.rounds.map(r => r.id);
+  const list = $("qlist");
+  list.innerHTML = "";
+  BANK.filter(q => (f === "all" || q.cat === f) && (!s || q.q.toLowerCase().includes(s) || q.a.some(a => a[0].toLowerCase().includes(s))))
+    .forEach(q => {
+      const li = document.createElement("li");
+      if (q.id === curId) li.className = "current";
+      li.innerHTML = `<span class="cat"></span><span class="qt"></span><button class="btn sm">Use</button>`;
+      li.querySelector(".cat").textContent = CATS[q.cat];
+      li.querySelector(".qt").textContent = q.q;
+      const tag = q.id === curId ? "on the board" : inGame.includes(q.id) ? "in this game" : S.used.includes(q.id) ? "played" : "";
+      if (tag) { const t = document.createElement("span"); t.className = "tag"; t.textContent = tag; li.querySelector(".qt").appendChild(t); }
+      const b = li.querySelector("button");
+      b.disabled = q.id === curId;
+      b.setAttribute("aria-label", `Use for this round: ${q.q}`);
+      b.onclick = () => useQuestion(q.id);
+      list.appendChild(li);
+    });
+  if (!list.children.length) list.innerHTML = `<li><span></span><span class="qt">No questions match that search.</span></li>`;
 }
 
 function showFinal() {
@@ -399,15 +689,26 @@ function showFinal() {
 }
 
 function wire() {
+  const boxes = $("catBoxes");
+  boxes.innerHTML = `<span class="lbl">Topics:</span>`;
+  Object.entries(CATS).forEach(([c, name]) => {
+    const n = BANK.filter(q => q.cat === c).length;
+    const l = document.createElement("label");
+    l.className = "toggle";
+    l.innerHTML = `<input type="checkbox" id="cat${c}"> ${name} (${n})`;
+    boxes.appendChild(l);
+    l.querySelector("input").onchange = e => { S.settings.cats[c] = e.target.checked; render(); };
+  });
+  $("bankFilter").innerHTML = `<option value="all">All topics (${BANK.length})</option>` +
+    Object.entries(CATS).map(([c, n]) => `<option value="${c}">${n}</option>`).join("");
+  $("bankFilter").onchange = renderBank;
+  $("bankSearch").oninput = renderBank;
+  $("bankBox").addEventListener("toggle", () => { if ($("bankBox").open) renderBank(); });
+
   $("strikeBtn").onclick = strike;
   $("clearStrikes").onclick = () => { S.strikes = 0; render(); };
-  $("revealAll").onclick = () => {
-    const r = ROUNDS[S.round];
-    r.a.forEach((ans, i) => {
-      if (!S.revealed[S.round][i]) { S.revealed[S.round][i] = true; if (!S.awarded[S.round]) S.bank += ans[1] * r.factor; }
-    });
-    ding(); render();
-  };
+  $("revealAll").onclick = () => { cur().revealed = cur().revealed.map(() => true); ding(); rebank(); render(); };
+  $("swapBtn").onclick = swapQuestion;
   $("prevRound").onclick = () => goRound(-1);
   $("nextRound").onclick = () => goRound(1);
   $("award0").onclick = () => award(0);
@@ -422,31 +723,24 @@ function wire() {
   [0, 1].forEach(i => $("teamName" + i).addEventListener("input", e => { S.teams[i].name = e.target.value.trim() || `Team ${i + 1}`; render(); }));
   $("hostView").onchange = e => { S.hostView = e.target.checked; render(); };
   $("soundOn").onchange = e => { S.sound = e.target.checked; render(); };
+  $("bonusOn").onchange = e => { S.settings.bonus = e.target.checked; rebank(); render(); };
+  $("roundCount").onchange = e => { S.settings.count = Math.max(1, Math.min(30, parseInt(e.target.value, 10) || 4)); say("Round count saved. It takes effect when you start a new game."); render(); };
+  newGameButton();
+
   document.addEventListener("keydown", e => {
-    if (e.target.matches("input[type=text], input:not([type])")) return;
+    if (e.target.matches("input, select, textarea")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (/^[1-8]$/.test(e.key)) { toggle(+e.key - 1); }
-    else if (e.key === "x" || e.key === "X") { strike(); }
-    else if (e.key === "ArrowRight") { goRound(1); }
-    else if (e.key === "ArrowLeft") { goRound(-1); }
+    if (/^[1-8]$/.test(e.key)) toggle(+e.key - 1);
+    else if (e.key === "x" || e.key === "X") strike();
+    else if (e.key === "ArrowRight") goRound(1);
+    else if (e.key === "ArrowLeft") goRound(-1);
     else if (e.key === "Escape") { $("xOverlay").hidden = true; $("finalOverlay").hidden = true; }
   });
 }
-function restoreReset() {
-  $("resetWrap").innerHTML = `<button class="btn sm" id="resetBtn">Reset game</button>`;
-  wireReset();
-}
-function wireReset() {
-  $("resetBtn").onclick = () => {
-    $("resetWrap").innerHTML = `<span class="confirm">Clear all scores and boards? <button class="btn sm red" id="yesReset">Reset</button><button class="btn sm" id="noReset">Cancel</button></span>`;
-    $("yesReset").onclick = () => { const keep = S.teams.map(t => t.name); S = fresh(); S.teams.forEach((t, i) => t.name = keep[i]); restoreReset(); say("Game reset."); render(); };
-    $("noReset").onclick = restoreReset;
-  };
-}
 
-function start() {
-  S = load();
-  wire(); wireReset(); render();
+function start(seed) {
+  S = load(seed);
+  wire(); render();
 }
 start();
 </script>
